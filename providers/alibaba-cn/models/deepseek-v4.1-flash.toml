@@ -1,0 +1,52 @@
+# 2026-11-30 收录（精选须含 Token Plan 最新型号原则）。官方型号页逐字：
+# 输入 Text、Image，最大输入 1,000,000 / 最大输出 393,216（思考模式同），
+# 最大思维链 393,216；Function Calling/结构化输出/上下文缓存支持。
+# 深度思考文档：混合思考模式、默认开启（enable_thinking 开关）；型号页无
+# reasoning_effort 档位说明，effort 省略。
+# temperature 为 OpenAI 兼容接口通用可选参数（API 参考无型号限制），记 true。价格国区原价：错峰时段（闲时）
+# 为东八区 22:00 至次日 8:00，其余时段为忙时。
+base_model = "deepseek/deepseek-v4.1-flash"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://bailian.console.aliyun.com/cn-beijing/?tab=model#/model-market/detail/deepseek-v4.1-flash"
+temperature = true
+
+[[reasoning_options]]
+type = "toggle"
+field = "enable_thinking"
+endpoints = ["openai", "responses"]
+
+[[reasoning_options]]
+type = "toggle"
+field = "thinking.type"
+endpoints = ["anthropic"]
+
+[interleaved]
+field = "reasoning_content"
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 393_216
+
+[cost_cn]
+label = "闲时"
+input = 1
+output = 4
+cache_read = 0.02
+
+[[cost_cn.tiers]]
+label = "忙时"
+input = 2
+output = 8
+cache_read = 0.04
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.time]
+timezone = "Asia/Shanghai"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+start = "08:00"
+end = "22:00"

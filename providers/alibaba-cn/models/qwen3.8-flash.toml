@@ -1,0 +1,49 @@
+# 2026-11-30 收录（精选须含 Token Plan 最新型号原则）。官方型号页逐字：
+# 输入 Image/Text/Video，最大输入 991,808（思考模式下 983,616）、最大输出
+# 131,072、上下文 1,000,000、最大思维链 262,144（input 取思考模式口径，
+# 同 qwen3.8-max 先例）；Function Calling/结构化输出/前缀续写/上下文缓存支持。
+# 深度思考文档：千问3.8 Flash 系列混合思考模式、默认开启；型号页无
+# reasoning_effort 档位表（对照 qwen3.8-max 有），effort 省略。
+# temperature 为 OpenAI 兼容接口通用可选参数（API 参考无型号限制），记 true。
+# 价格国区原价 0.8/2.7/0.1，显式缓存创建 1.25（命中 0.1），无阶梯。
+base_model = "alibaba/qwen3.8-flash"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://bailian.console.aliyun.com/cn-beijing/?tab=model#/model-market/detail/qwen3.8-flash"
+structured_output = true
+temperature = true
+
+[[reasoning_options]]
+type = "toggle"
+field = "enable_thinking"
+endpoints = ["openai", "responses"]
+
+[[reasoning_options]]
+type = "toggle"
+field = "thinking.type"
+endpoints = ["anthropic"]
+
+[[reasoning_options]]
+type = "budget_tokens"
+field = "thinking_budget"
+endpoints = ["openai"]
+max = 262_144
+
+[[reasoning_options]]
+type = "budget_tokens"
+field = "thinking.budget_tokens"
+endpoints = ["anthropic"]
+max = 262_144
+
+[interleaved]
+field = "reasoning_content"
+
+[limit]
+context = 1_000_000
+input = 983_616
+output = 131_072
+
+[cost_cn]
+input = 0.8
+output = 2.7
+cache_read = 0.1
+cache_write = 1.25
