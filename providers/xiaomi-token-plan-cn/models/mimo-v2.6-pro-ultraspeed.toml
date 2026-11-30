@@ -1,0 +1,53 @@
+# 2026-11-30 收录：Token Plan 定价页逐字「各套餐均支持最新旗舰模型 mimo-v2.6-pro、
+# mimo-v2.6-flash…Pro、Max 额外支持 mimo-v2.6-pro-ultraspeed」（仅 Pro/Max 套餐
+# 可用，Lite/Standard 不可用）。Credits 折算表（每 Token）：输入命中缓存 25 /
+# 未命中 3000 / 输出 6000；夜间优惠速率逐字「非高峰期（北京时间 0:00-8:00，
+# 即 UTC 16:00-24:00）0.8x 消耗系数」→ 闲时 20/2400/4800，结构同 mimo-v2.6-pro。
+# 深度思考页：支持 thinking.type 开关（enabled/disabled）、默认开启；超参页：
+# temperature 默认 1.0 范围 [0, 1.5]（思考模式下固定 1.0/0.95）；模型清单：
+# 上下文 1M、最大输出 128K，限流为定制服务。
+base_model = "xiaomi/mimo-v2.6-pro-ultraspeed"
+endpoints = ["openai", "responses", "anthropic"]
+doc = "https://mimo.mi.com/docs/zh-CN/tokenplan/Token%20Plan/subscription"
+temperature = true
+
+[[reasoning_options]]
+type = "toggle"
+field = "thinking.type"
+endpoints = ["openai", "anthropic"]
+
+[[reasoning_options]]
+type = "toggle"
+field = "reasoning.effort"
+endpoints = ["responses"]
+
+[interleaved]
+field = "reasoning_content"
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[cost_points]
+label = "非高峰"
+per_tokens = 1
+input = 2400
+output = 4800
+cache_read = 20
+
+[[cost_points.tiers]]
+label = "标准"
+input = 3000
+output = 6000
+cache_read = 25
+
+[cost_points.tiers.when]
+type = "conditional"
+
+[cost_points.tiers.when.time]
+timezone = "Asia/Shanghai"
+
+[[cost_points.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+start = "08:00"
+end = "24:00"
