@@ -1,5 +1,7 @@
 # 2026-11-17 PPIO 目录 flight data 精确记录：qwen/qwen4-max 在线（status=1），
 # context_size=1000000、max_output_tokens=131000（十进制，非 131072），
+# 2026-11-30 复核目录页 flight data：max_output_tokens 已上调为 262144
+#（官方后续调整；目录描述注明「非思考模式下最大输出为 131k」），按网页版为准更新，
 # 输入 text+image+video，chat/anthropic/responses 三端点，
 # features 含 function-calling/structured-outputs/reasoning；
 # 价格 10/30/0.5，缓存写入 5 分钟档 12.5 元每百万（1 小时档 20，注释留痕）。
@@ -10,7 +12,7 @@ doc = "https://ppio.com/model/qwen/qwen4-max"
 
 [limit]
 context = 1_000_000
-output = 131_000
+output = 262_144
 
 [cost_cn]
 input = 10
