@@ -323,6 +323,9 @@ export const ModelFamilyValues = [
   "ring",
   "ring-1t-free",
 
+  // XingChen (China Telecom)
+  "xingchen",
+
   // Kat Coder
   "kat-coder",
 

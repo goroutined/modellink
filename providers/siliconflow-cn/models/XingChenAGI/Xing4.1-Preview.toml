@@ -1,0 +1,10 @@
+# 2026-11-27 上架（官网 models 清单：在线、文本对话、工具调用）。详情页逐字：
+# 总参数量 285B、上下文长度 1,048,576 Tokens、最大输出长度「暂未提供」；
+# 深度思考/工具调用/JSON 模式支持，视觉理解/前缀续写不支持；
+# 在线推理价格：输入/输出/缓存命中 tokens 均免费（非峰谷结构，同 Xing4.0-29B）。
+base_model = "xingchen/xing4.1-preview"
+doc = "https://cloud.siliconflow.cn/models?target=XingChenAGI%2FXing4.1-Preview"
+
+[cost_cn]
+input = 0
+output = 0
