@@ -1,0 +1,21 @@
+# 2026-12-01 收录：Step Plan 推理模型表新增「step-5 | 面向 Agentic Work 的最新
+# 旗舰模型，支持文本、图片和视频输入，提供 1M tokens 上下文，支持五档推理强度」。
+# 订阅制无型号级单价（同 step-5-preview 先例省略 cost）；Step Plan 接口为
+# Chat Completion（/step_plan/v1/chat/completions）与 Messages（/step_plan/v1/
+# messages）两协议，无 Responses。该页「推理强度」小节是三档模型的通用说明，
+# step-5 行明文五档，按行取值；参数字段同 preview 先例。
+base_model = "stepfun/step-5"
+endpoints = ["openai", "anthropic"]
+doc = "https://platform.stepfun.com/docs/zh/step-plan/integrations/reasoning-api"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["low", "medium", "high", "xhigh", "max"]
+
+[[reasoning_options]]
+type = "effort"
+field = "output_config.effort"
+endpoints = ["anthropic"]
+values = ["low", "medium", "high", "xhigh", "max"]

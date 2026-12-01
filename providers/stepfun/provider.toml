@@ -21,3 +21,9 @@ default = true
 id = "anthropic"
 protocol = "anthropic-compatible"
 api = "https://api.stepfun.com"
+
+# 2026-12-01 Step 5 起支持 Responses API（POST https://api.stepfun.com/v1/responses）。
+[[endpoints]]
+id = "responses"
+protocol = "openai-responses"
+api = "https://api.stepfun.com/v1"

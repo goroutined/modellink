@@ -1,0 +1,34 @@
+# 2026-12-01 收录：定价表逐字「| step-5 | 7 | 0.70 | 20 |」（元每百万，
+# 输入未命中/命中/输出，与 step-5-preview 同价）。三协议 Chat Completions /
+# Messages / Responses（preview 仅前两者），Responses 接入为
+# POST https://api.stepfun.com/v1/responses（Responses API 参考明文支持 step-5，
+# provider 为此新增 responses 端点）。推理强度五档：Chat Completions 用
+# reasoning_effort、Messages 用 output_config.effort、Responses 用
+# reasoning.effort；API 参考未写默认值（推理指南称 medium「默认推荐」），
+# default 省略。
+base_model = "stepfun/step-5"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://platform.stepfun.com/docs/zh/guides/models/step-5"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["low", "medium", "high", "xhigh", "max"]
+
+[[reasoning_options]]
+type = "effort"
+field = "output_config.effort"
+endpoints = ["anthropic"]
+values = ["low", "medium", "high", "xhigh", "max"]
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning.effort"
+endpoints = ["responses"]
+values = ["low", "medium", "high", "xhigh", "max"]
+
+[cost_cn]
+input = 7
+output = 20
+cache_read = 0.70

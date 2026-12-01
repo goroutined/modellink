@@ -1,0 +1,31 @@
+# 2026-12-01 首见于阶跃星辰按量与 Step Plan 两渠道官网清单（型号页、定价表、
+# API 功能表同步出现），官方未公布发布日期，release_date 取观察日期。
+# 型号页逐字：「Step 5 是阶跃星辰面向 Agentic Work 打造的最新旗舰模型…模型
+# 原生支持文本、图片和视频输入，提供 1M tokens 上下文窗口」；最大输出 64K
+#（同 canonical 的 1M→1_000_000 十进制口径记 64_000）；工具调用、结构化输出
+#（JSON Mode 与 JSON Schema）、提示缓存支持；推理强度五档 low/medium/high/
+# xhigh/max；未提及 temperature，不推导。
+name = "Step 5"
+description = "阶跃星辰面向 Agentic Work 打造的最新旗舰模型，在模型智能、任务执行效率和设计审美等方面全面升级，能够以更低的 Token 消耗和任务成本完成复杂工作，覆盖软件工程、专业办公、网页设计与多步骤 Agent 任务。"
+family = "step"
+release_date = "2026-12-01"
+last_updated = "2026-12-01"
+attachment = true
+reasoning = true
+tool_call = true
+structured_output = true
+open_weights = false
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 64_000
+
+[modalities]
+input = ["text", "image", "video"]
+output = ["text"]
+
+[[links]]
+label = "官方模型文档"
+url = "https://platform.stepfun.com/docs/zh/guides/models/step-5"
+type = "docs"
