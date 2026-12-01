@@ -1,0 +1,34 @@
+# 2026-12-01 收录：接入文档逐字 model 可选值「Xing4.0-29B-A4B、TeleChat3-438B-A24B、
+# Xing4.1-Preview，须与 API Key 已开通的模型一致，取值区分大小写」。
+# Chat Completions 请求体：temperature（0~2）、response_format（json_object / json_schema）、
+# tools / tool_choice / parallel_tool_calls；chat_template_kwargs.enable_thinking 深度思考开关
+#（「Xing4.1-Preview 默认开启深度思考，传入 false 可关闭」，文档只对该协议写了此参数，
+# 故 toggle 仅挂 openai）；reasoning_effort 文档明文「本文档涉及的三个模型均不支持该参数」，
+# 不设 effort；响应 reasoning_content 单独返回思考内容（interleaved）。
+# max_completion_tokens「含推理 token」但文档未写上限。
+# 协议：文档仅写 Chat Completions；Anthropic Messages（x-api-key，路径 /v1/messages）与
+# Responses（Bearer，路径 /v1/responses）依据 /v1/models 声明 + 路由探测 + 2026-12-01
+# 最小真实请求实测可调通（用户决策补充），三协议均收录。
+# 产品页逐字：「总参数 285B、单次激活 17B 的稀疏 MoE 架构，原生支持 1M 上下文」
+#「支持深度思考模式与最高 128K 思维链」——128K 是思维链上限而非输出上限，
+# limit.output 省略；上下文与模态继承 canonical。
+# 价格按量后付费原价：输入 0.0015 元/千 tokens、输出 0.006 元/千 tokens → 1.5/6 元每百万；
+# 限时优惠 0.0003/0.0012（产品页标注限时）按政策不入库。
+# id：文档「取值区分大小写」给的是 Xing4.1-Preview；/v1/models 返回小写 xing4.1-preview
+# 仅为平台规范化显示，实测以文档的大写 ID 三协议均可调通，条目 id 沿用文档写法。
+base_model = "xingchen/xing4.1-preview"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://www.teleai.com.cn/product/Xing4-1-Preview"
+temperature = true
+
+[[reasoning_options]]
+type = "toggle"
+field = "chat_template_kwargs.enable_thinking"
+endpoints = ["openai"]
+
+[interleaved]
+field = "reasoning_content"
+
+[cost_cn]
+input = 1.5
+output = 6

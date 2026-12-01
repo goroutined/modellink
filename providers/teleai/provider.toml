@@ -1,0 +1,36 @@
+# 2026-12-01 接入：天翼 AI 开放平台（中国电信，运营方中电信人工智能科技（北京）有限公司）。
+# 接入文档逐字（最近更新 2026-11-30）：「POST https://api-maas.teleai.com.cn/v1/chat/completions」
+# 「采用 Bearer Token 鉴权…请在 API Key 管理 页面，获取长效 API Key」「平台同一个 API Key
+# 同时支持本格式的 Authorization: Bearer 与 Anthropic 格式的 x-api-key 请求头」。
+# 文档仅列出 Chat Completions；Anthropic Messages 与 Responses 两种协议官方文档未写，
+# 依据为 /v1/models 声明 protocols 含 anthropic/responses + 运行时路由探测（空请求体
+# 分别返回 400 参数校验、对照 /v1/nonexistent 为 404）+ 2026-12-01 最小真实请求实测
+# 均可调通（用户决策补充）。Anthropic base 不带 /v1（SDK 自动拼接 /v1/messages，同 stepfun）。
+name = "天翼 AI 开放平台（星辰 MaaS）"
+env = ["TELEAI_API_KEY"]
+npm = "@ai-sdk/openai-compatible"
+protocol = "openai-compatible"
+api = "https://api-maas.teleai.com.cn/v1"
+doc = "https://www.teleai.com.cn/doc/cQo5DXMRNoHECdaPasOv/hjQ3zhABy0YZFlT3o42b"
+
+[links]
+models = "https://www.teleai.com.cn/doc/cQo5DXMRNoHECdaPasOv/hjQ3zhABy0YZFlT3o42b"
+pricing = "https://www.teleai.com.cn/product/Xing4-1-Preview"
+api_key = "https://console.teleai.com.cn/model-service-web/system-management/api-key"
+console = "https://console.teleai.com.cn/overview"
+
+[[endpoints]]
+id = "openai"
+protocol = "openai-compatible"
+api = "https://api-maas.teleai.com.cn/v1"
+default = true
+
+[[endpoints]]
+id = "anthropic"
+protocol = "anthropic-compatible"
+api = "https://api-maas.teleai.com.cn"
+
+[[endpoints]]
+id = "responses"
+protocol = "openai-responses"
+api = "https://api-maas.teleai.com.cn/v1"
