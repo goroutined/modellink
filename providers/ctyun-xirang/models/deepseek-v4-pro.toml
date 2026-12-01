@@ -1,0 +1,29 @@
+# 2026-12-01 按星辰 TokenHub 模型广场详情页同步：调用名 deepseek-v4-pro（条目 id 统一用调用名）；模型 ID 065f5d0858e1427e9d2354025a87f9bd。
+# 卡片名「DeepSeek-V4-Pro（预览版）」；规格 上下文 1M / 最大输入 1M / 最大输出 384K（二进制）；文本
+# 能力 Function Call、Cache缓存、结构化输出；协议 /v1/chat/completions + /v1/messages。
+# 价格（元/百万 Tokens）：平价 12 / 24 / 缓存命中 1。
+
+# 「联网搜索 4 元/千次」为按次计价，非 token 单价，不入库。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-01 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "deepseek/deepseek-v4-pro"
+name = "DeepSeek V4 Pro（预览版）"
+endpoints = ["openai", "anthropic"]
+doc = "https://www.ctyun.cn/products/AIStore"
+tool_call = true
+structured_output = true
+
+attachment = false
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 393_216
+
+[cost_cn]
+input = 12
+output = 24
+cache_read = 1

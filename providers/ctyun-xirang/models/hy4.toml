@@ -1,0 +1,15 @@
+# 2026-12-01 按星辰 TokenHub 模型广场详情页同步：调用名 hy4（条目 id 统一用调用名）；模型 ID 48f9fd3d48ab40009395ef32b2577af4。
+# 规格（上下文/输入/输出/模态）模型广场详情页未公布，继承 canonical（含图片输入、attachment）
+# 能力 能力详情页未公布，继承 canonical（含图片输入）；协议 仅 /v1/chat/completions（详情页 API 快速接入示例仅 Chat Completions，无 Anthropic 证据）。
+# 价格（元/百万 Tokens）：平价原价 6 / 18 / 缓存命中 0.3。
+
+# 卡片原文「限时5折促销中，促销期间会对计费用量进行折算，例如实际使用1000token，按500token计费」→ 按政策落原价，促销留痕。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-01 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "tencent/hy4"
+endpoints = ["openai"]
+doc = "https://www.ctyun.cn/products/AIStore"
+
+[cost_cn]
+input = 6
+output = 18
+cache_read = 0.3

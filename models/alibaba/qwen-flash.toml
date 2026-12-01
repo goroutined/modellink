@@ -1,0 +1,21 @@
+# 2026-12-01 首见于天翼云息壤模型广场（调用名 qwen-flash），阿里云百炼高性价比、低延迟商业模型系列（持续更新的
+# 别名型号），闭源；规格与能力取息壤详情页（1M/997K/32K、文本、Function Call/结构化输出/缓存/联网搜索）；
+# 官方未公布发布日期，release_date 取观察日期。
+name = "Qwen Flash"
+description = "通义千问高性价比、低延迟商业模型，适合高频调用与规模化任务。"
+family = "qwen"
+release_date = "2026-12-01"
+last_updated = "2026-12-01"
+attachment = false
+tool_call = true
+structured_output = true
+open_weights = false
+
+[limit]
+context = 1_048_576
+input = 1_045_088
+output = 32_768
+
+[modalities]
+input = ["text"]
+output = ["text"]

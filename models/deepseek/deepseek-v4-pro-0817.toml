@@ -1,0 +1,23 @@
+# 2026-12-01 首见于天翼云息壤模型广场（调用名 deepseek-v4-pro-0817），DeepSeek V4 Pro 的
+# 0817 快照；规格能力沿用同系列 0813 canonical 口径（息壤详情页：1M/1M/384K、文本、
+# Function Call/结构化输出）。Hugging Face 未查到该快照权重，open_weights 记 false。
+name = "DeepSeek V4 Pro 0817"
+description = "DeepSeek V4 Pro 的 2026-08-17 快照版本。"
+family = "deepseek-thinking"
+series = "deepseek-v4-pro"
+release_date = "2026-08-17"
+last_updated = "2026-12-01"
+attachment = false
+reasoning = true
+temperature = true
+tool_call = true
+structured_output = true
+open_weights = false
+
+[limit]
+context = 1_048_576
+output = 393_216
+
+[modalities]
+input = ["text"]
+output = ["text"]

@@ -16,3 +16,23 @@ id = "openai"
 protocol = "openai-compatible"
 api = "https://ai.ctaigw.cn/v1"
 default = true
+
+# 2026-12-01 模型广场详情页「调用协议」列出 /v1/messages 的型号可走 Anthropic Messages；
+# base 不带 /v1（SDK 自动拼接 /v1/messages，同 ctyun-coding-plan 惯例）。
+[[endpoints]]
+id = "anthropic"
+protocol = "anthropic-compatible"
+api = "https://ai.ctaigw.cn"
+
+# 2026-12-01 可信 Token 专区（机密推理）模型使用独立请求地址（专区文档 11099422 逐字：
+# OpenAI兼容 https://tokenhub-trust-zone.ctaigw.cn/v1/chat/completions；Anthropic兼容
+# https://tokenhub-trust-zone.ctaigw.cn/v1/messages），aici-* 条目引用以下专区端点而非默认端点。
+[[endpoints]]
+id = "trust-zone-openai"
+protocol = "openai-compatible"
+api = "https://tokenhub-trust-zone.ctaigw.cn/v1"
+
+[[endpoints]]
+id = "trust-zone-anthropic"
+protocol = "anthropic-compatible"
+api = "https://tokenhub-trust-zone.ctaigw.cn"

@@ -1,0 +1,60 @@
+# 2026-12-01 按星辰 TokenHub 模型广场详情页同步：调用名 qwen-plus（详情页「model参数值取模型ID、模型调用名称均可」，条目 id 统一用调用名）；模型 ID 31491d736df94f408fae908d82e01991。
+# 规格 上下文 1M / 最大输入 997K / 最大输出 32K（二进制口径同仓库天翼既有条目）；输入模态 文本；能力 Function Call、Cache缓存、结构化输出、联网搜索；协议 仅 /v1/chat/completions。
+# 价格（元/百万 Tokens，不分忙闲时）：按输入量三档：≤128K 0.8 / 8 / 0.16；128K<输入≤256K 2.4 / 24 / 0.48；>256K 4.8 / 64 / 0.96。
+# 「联网搜索 4 元/千次」为按次计价，非 token 单价，不入库。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-01 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "alibaba/qwen-plus"
+endpoints = ["openai"]
+doc = "https://www.ctyun.cn/products/AIStore"
+tool_call = true
+structured_output = true
+
+attachment = false
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[limit]
+context = 1_048_576
+input = 1_045_088
+output = 32_768
+
+[cost_cn]
+input = 0.8
+output = 8
+cache_read = 0.16
+
+[[cost_cn.tiers]]
+input = 0.8
+output = 8
+cache_read = 0.16
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.input]
+lte = 128_000
+
+[[cost_cn.tiers]]
+input = 2.4
+output = 24
+cache_read = 0.48
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.input]
+gt = 128_000
+lte = 256_000
+
+[[cost_cn.tiers]]
+input = 4.8
+output = 64
+cache_read = 0.96
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.input]
+gt = 256_000

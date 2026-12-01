@@ -1,0 +1,26 @@
+# 2026-12-01 按星辰 TokenHub 模型广场详情页同步：调用名 deepseek-v3.2-0623（详情页「model参数值取模型ID、模型调用名称均可」，条目 id 统一用调用名）；模型 ID 24625803b01f4f90b72abbe9d9cdf5cc。
+# 规格 上下文 128K / 最大输入 128K / 最大输出 32K（二进制口径同仓库天翼既有条目）；输入模态 文本；能力 仅列 Function Call（有缓存价；详情页未列结构化输出，omit）；协议 /v1/chat/completions + /v1/messages。
+# 价格（元/百万 Tokens，不分忙闲时）：平价 2 / 3 / 缓存命中 0.2。
+# 卡片名「DeepSeek-V3.2（旗舰版）」，为 V3.2 的 0623 快照；与 11-24 公告下线的「deepseek-v3.2」按需服务不是同一服务，复用 canonical。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-01 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "deepseek/deepseek-v3.2"
+base_model_omit = ["structured_output"]
+endpoints = ["openai", "anthropic"]
+doc = "https://www.ctyun.cn/products/AIStore"
+tool_call = true
+
+attachment = false
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[limit]
+context = 131_072
+input = 131_072
+output = 32_768
+
+[cost_cn]
+input = 2
+output = 3
+cache_read = 0.2

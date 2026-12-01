@@ -1,0 +1,41 @@
+# 2026-12-01 按星辰 TokenHub 模型广场详情页 + 可信 Token 专区文档同步：调用名 aici-deepseek-v4.1-flash-1017；模型 ID 748032b601c14b8f80ade5c28b6b1b89。
+# 规格（上下文/输入/输出/模态）模型广场详情页未公布，继承 canonical
+# 能力 能力详情页未公布，继承 canonical；协议 仅 OpenAI 兼容（专区 Anthropic 地址虽有文档，该型号详情页未列 /v1/messages，不收）。
+# 价格（元/百万 Tokens）：高峰时段 4 / 16 / 缓存命中 0.08；空闲时段（22:00-次日 08:00）2 / 8 / 0.04。
+# 可信 Token 专区（机密推理）专属服务，调用地址为专区独立端点（非 ai.ctaigw.cn），价格与普通版不同。
+# 专区文档（11099422，更新 2026-11-24）逐字：「高峰时段为北京时间8:00‑22:00，其余为空闲时段」；
+#「可信Token专区内模型为按量计费，不支持使用免费额度、Tokens量包等」；
+#「可信Token专区内模型为行业专属服务面向符合条件的央国企客户开放，如需使用，请联系客户经理开通或提交业务需求单咨询」。
+# 规格与能力来自模型广场详情页（登录态，2026-12-01 读取）。
+base_model = "deepseek/deepseek-v4.1-flash-1017"
+name = "DeepSeek V4.1 Flash 1017（可信 Token 专区）"
+endpoints = ["trust-zone-openai"]
+doc = "https://www.ctyun.cn/document/11061839/11099422"
+
+[cost_cn]
+label = "高峰时段"
+input = 4
+output = 16
+cache_read = 0.08
+
+[[cost_cn.tiers]]
+label = "空闲时段"
+input = 2
+output = 8
+cache_read = 0.04
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.time]
+timezone = "Asia/Shanghai"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+start = "22:00"
+end = "24:00"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+start = "00:00"
+end = "08:00"

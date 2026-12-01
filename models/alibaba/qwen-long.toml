@@ -1,0 +1,19 @@
+# 2026-12-01 首见于天翼云息壤模型广场（调用名 qwen-long），阿里云百炼长上下文文档模型系列，闭源；规格取息壤
+# 详情页（10M/10M/8K、文本）；详情页能力区未列出任何能力，tool_call/structured_output 不写；
+# 官方未公布发布日期，release_date 取观察日期。
+name = "Qwen Long"
+description = "通义千问长上下文模型，面向长文档理解与海量信息处理。"
+family = "qwen"
+release_date = "2026-12-01"
+last_updated = "2026-12-01"
+attachment = false
+open_weights = false
+
+[limit]
+context = 10_485_760
+input = 10_485_760
+output = 8_192
+
+[modalities]
+input = ["text"]
+output = ["text"]

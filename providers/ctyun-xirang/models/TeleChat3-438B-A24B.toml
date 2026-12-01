@@ -1,0 +1,22 @@
+# 2026-12-01 按星辰 TokenHub 模型广场详情页同步：调用名 TeleChat3-438B-A24B；模型 ID 4f54b6ecc9004bae882e2aeafb633385。
+# 规格 上下文 256K / 最大输入 192K / 最大输出 192K（二进制）；输入模态 文本；能力 Function Call、结构化输出（页面无 Cache缓存项与缓存价，详情页未列思考模式等）；
+# 协议仅 /v1/chat/completions；价格（元/百万 Tokens）输入 2 / 输出 8，无时段拆分、无缓存价。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-01 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "xingchen/telechat3-438b-a24b"
+endpoints = ["openai"]
+doc = "https://www.ctyun.cn/products/AIStore"
+
+attachment = false
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[limit]
+context = 262_144
+input = 196_608
+output = 196_608
+
+[cost_cn]
+input = 2
+output = 8

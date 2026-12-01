@@ -1,0 +1,47 @@
+# 2026-12-01 按星辰 TokenHub 模型广场详情页同步：调用名 glm-5-turbo（详情页「model参数值取模型ID、模型调用名称均可」，条目 id 统一用调用名）；模型 ID 934440784e62438f81c9e593246e6b89。
+# 规格 上下文 200K / 最大输出 128K，最大输入官网未公布（limit.input omit）（二进制口径同仓库天翼既有条目）；输入模态 文本；能力 Function Call、Cache缓存、结构化输出；协议 /v1/chat/completions + /v1/messages。
+# 价格（元/百万 Tokens，不分忙闲时）：按输入量阶梯：≤32K 5 / 22 / 缓存 1.2；>32K 7 / 26 / 缓存 1.8。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-01 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "zhipu/glm-5-turbo"
+base_model_omit = ["limit.input"]
+endpoints = ["openai", "anthropic"]
+doc = "https://www.ctyun.cn/products/AIStore"
+tool_call = true
+structured_output = true
+
+attachment = false
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[limit]
+context = 204_800
+output = 131_072
+
+[cost_cn]
+input = 5
+output = 22
+cache_read = 1.2
+
+[[cost_cn.tiers]]
+input = 5
+output = 22
+cache_read = 1.2
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.input]
+lte = 32_000
+
+[[cost_cn.tiers]]
+input = 7
+output = 26
+cache_read = 1.8
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.input]
+gt = 32_000

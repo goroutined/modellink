@@ -1,0 +1,15 @@
+# 2026-12-01 按星辰 TokenHub 模型广场详情页同步：调用名 qwen3.8-2.4t-a95b（条目 id 统一用调用名）；模型 ID 88cda00e5dc44904ad5f9f290c8325da。
+# 规格（上下文/输入/输出/模态）模型广场详情页未公布，继承 canonical；
+# 能力 能力详情页未公布，继承 canonical；协议 仅 /v1/chat/completions（详情页 API 快速接入示例仅 Chat Completions，无 Anthropic 证据）。
+# 价格（元/百万 Tokens）：平价 12 / 36 / 缓存命中 1.5。
+
+# 卡片描述「千问最新旗舰系列的开源版本，2026 年 8 月发布…总参数 2.4 万亿，每步激活约 950 亿…支持 100 万 Token 上下文」，与 canonical 一致。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-01 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "alibaba/qwen3.8-2.4t-a95b"
+endpoints = ["openai"]
+doc = "https://www.ctyun.cn/products/AIStore"
+
+[cost_cn]
+input = 12
+output = 36
+cache_read = 1.5

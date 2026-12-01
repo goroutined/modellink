@@ -1,0 +1,13 @@
+# 2026-12-01 按星辰 TokenHub 模型广场详情页同步：调用名 xing4.1-preview（条目 id 统一用调用名）；模型 ID 3785e1696b084f81abb6a4d2014dce59。
+# 规格（上下文/输入/输出/模态）模型广场详情页未公布，继承 canonical；
+# 能力 能力详情页未公布，继承 canonical；协议 仅 /v1/chat/completions（详情页 API 快速接入示例仅 Chat Completions，无 Anthropic 证据）。
+# 价格（元/百万 Tokens）：平价 1.5 / 6 / 缓存命中 0.07；限流 TPM 5,000,000 / RPM 3,000。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-01 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "xingchen/xing4.1-preview"
+endpoints = ["openai"]
+doc = "https://www.ctyun.cn/products/AIStore"
+
+[cost_cn]
+input = 1.5
+output = 6
+cache_read = 0.07

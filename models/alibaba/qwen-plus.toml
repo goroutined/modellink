@@ -1,0 +1,21 @@
+# 2026-12-01 首见于天翼云息壤模型广场（调用名 qwen-plus），阿里云百炼主力商业模型系列（持续更新的别名型号），
+# 闭源；规格与能力取息壤详情页（1M/997K/32K、文本、Function Call/结构化输出/缓存/联网搜索）；
+# 官方未公布发布日期，release_date 取观察日期。
+name = "Qwen Plus"
+description = "通义千问主力商业模型，兼顾性能与成本，适合复杂任务与企业级应用。"
+family = "qwen"
+release_date = "2026-12-01"
+last_updated = "2026-12-01"
+attachment = false
+tool_call = true
+structured_output = true
+open_weights = false
+
+[limit]
+context = 1_048_576
+input = 1_045_088
+output = 32_768
+
+[modalities]
+input = ["text"]
+output = ["text"]

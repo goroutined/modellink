@@ -1,0 +1,22 @@
+# 2026-12-01 按星辰 TokenHub 模型广场详情页同步：调用名 qwen-long（详情页「model参数值取模型ID、模型调用名称均可」，条目 id 统一用调用名）；模型 ID 54bf8626773443cc9a4d96abfc85a512。
+# 规格 上下文 10M / 最大输入 10M / 最大输出 8K（二进制口径同仓库天翼既有条目）；输入模态 文本；能力 详情页能力区未列出任何项（tool_call/structured_output 省略）；协议 仅 /v1/chat/completions。
+# 价格（元/百万 Tokens，不分忙闲时）：平价 0.5 / 2，无缓存价。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-01 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "alibaba/qwen-long"
+endpoints = ["openai"]
+doc = "https://www.ctyun.cn/products/AIStore"
+
+attachment = false
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[limit]
+context = 10_485_760
+input = 10_485_760
+output = 8_192
+
+[cost_cn]
+input = 0.5
+output = 2

@@ -1,0 +1,31 @@
+# 2026-12-01 按星辰 TokenHub 模型广场详情页 + 可信 Token 专区文档同步：调用名 aici-glm-5.2；模型 ID ad7557da9a0b4216b562471be52dea04。
+# 规格 上下文 1M / 最大输入 1M / 最大输出 384K（二进制）；文本
+# 能力 Function Call、Cache缓存、结构化输出、联网搜索（「联网搜索 4 元/千次」为按次计价不入库）；协议 OpenAI 兼容 + Anthropic 兼容（专区独立地址）。
+# 价格（元/百万 Tokens）：平价 16 / 56 / 缓存命中 4（无忙闲时）。
+# 可信 Token 专区（机密推理）专属服务，调用地址为专区独立端点（非 ai.ctaigw.cn），价格与普通版不同。
+# 专区文档（11099422，更新 2026-11-24）逐字：「高峰时段为北京时间8:00‑22:00，其余为空闲时段」；
+#「可信Token专区内模型为按量计费，不支持使用免费额度、Tokens量包等」；
+#「可信Token专区内模型为行业专属服务面向符合条件的央国企客户开放，如需使用，请联系客户经理开通或提交业务需求单咨询」。
+# 规格与能力来自模型广场详情页（登录态，2026-12-01 读取）。
+base_model = "zhipu/glm-5.2"
+name = "GLM-5.2（可信 Token 专区）"
+endpoints = ["trust-zone-openai", "trust-zone-anthropic"]
+doc = "https://www.ctyun.cn/document/11061839/11099422"
+tool_call = true
+structured_output = true
+
+attachment = false
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 393_216
+
+[cost_cn]
+input = 16
+output = 56
+cache_read = 4

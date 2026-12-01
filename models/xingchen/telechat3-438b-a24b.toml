@@ -1,0 +1,24 @@
+# 2026-12-01 首见于天翼云息壤模型广场（调用名 TeleChat3-438B-A24B）：中国电信星辰语义大模型
+# TeleChat3 系列 438B 总参数 / 24B 激活 MoE（型号名所示），Xing 系列的前身产品线。
+# 息壤详情页：上下文 256K / 最大输入 192K / 最大输出 192K、文本、Function Call 与
+# 结构化输出，未列思考模式。Hugging Face（Tele-AI）仅开源 TeleChat3-36B-Thinking 与
+# TeleChat3-Coder-36B-Thinking，438B 版本未开源，open_weights 记 false；官方未公布发布日期，
+# release_date 取观察日期。
+name = "TeleChat3-438B-A24B"
+description = "中国电信星辰语义大模型 TeleChat3 系列 438B 总参数 / 24B 激活的 MoE 语言模型。"
+family = "xingchen"
+release_date = "2026-12-01"
+last_updated = "2026-12-01"
+attachment = false
+tool_call = true
+structured_output = true
+open_weights = false
+
+[limit]
+context = 262_144
+input = 196_608
+output = 196_608
+
+[modalities]
+input = ["text"]
+output = ["text"]

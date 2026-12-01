@@ -1,0 +1,24 @@
+# 2026-12-01 按星辰 TokenHub 模型广场详情页同步：调用名 minimax-m2.5（详情页「model参数值取模型ID、模型调用名称均可」，条目 id 统一用调用名）；模型 ID 3baef975eb114073a3d78a8adeb3ab56。
+# 规格 上下文 200K / 最大输入 200K / 最大输出 128K（二进制口径同仓库天翼既有条目）；输入模态 文本；能力 Function Call、Cache缓存（详情页未列结构化输出，继承 canonical 的 false）；协议 /v1/chat/completions + /v1/messages。
+# 价格（元/百万 Tokens，不分忙闲时）：平价 2.1 / 8.4 / 缓存命中 0.42。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-01 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "minimax/minimax-m2.5"
+endpoints = ["openai", "anthropic"]
+doc = "https://www.ctyun.cn/products/AIStore"
+tool_call = true
+
+attachment = false
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[limit]
+context = 204_800
+input = 204_800
+output = 131_072
+
+[cost_cn]
+input = 2.1
+output = 8.4
+cache_read = 0.42
