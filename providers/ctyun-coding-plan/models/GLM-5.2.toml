@@ -1,0 +1,17 @@
+# 2026-12-01 收录：套餐页（更新 2026-11-16）积分版支持模型逐字
+# 「DeepSeek-V4-Pro、DeepSeek-V4-Flash-0731、GLM-5.2、GLM-5.1、Kimi-K2.6、MiniMax-M3」，
+# 调用 ID 沿用展示名形式。
+# 天翼云侧无公开规格卡（AI 商店仅有 DeepSeek-V4-Pro / GLM-5.1，模型广场需登录）
+# → limit 仅继承 canonical 的 context、modalities 继承，待模型广场公开证据；
+# 能力字段按同目录先例 omit。
+# 积分兑换页（更新 2026-11-24）：1 积分 = 1,250 输入 / 357 输出 Token，
+# 积分每百万 = 1,000,000 ÷ 每 Token 数 → 800 / 2801.12。
+base_model = "zhipu/glm-5.2"
+base_model_omit = ["reasoning", "temperature", "tool_call", "structured_output", "limit.output"]
+endpoints = ["openai", "anthropic"]
+doc = "https://www.ctyun.cn/document/11061839/11095143"
+
+[cost_points]
+per_tokens = 1_000_000
+input = 800
+output = 2801.12

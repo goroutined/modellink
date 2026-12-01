@@ -1,4 +1,12 @@
+# 2026-12-01 积分兑换页（更新 2026-11-24）该型号行名写作「DeepSeek-V4-Flash」：1 积分 =
+# 3,333 输入 / 1,111 输出 Token，积分每百万 = 1,000,000 ÷ 每 Token 数 → 300.03 / 900.09；
+# 套餐页调用 ID 仍为 DeepSeek-V4-Flash-0731。
 base_model = "deepseek/deepseek-v4-flash-0731"
 base_model_omit = ["reasoning", "temperature", "tool_call", "structured_output", "limit.output"]
 endpoints = ["openai", "anthropic"]
 doc = "https://www.ctyun.cn/document/11061839/11095143"
+
+[cost_points]
+per_tokens = 1_000_000
+input = 300.03
+output = 900.09

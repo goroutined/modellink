@@ -1,0 +1,42 @@
+# 2026-12-01 收录：套餐页（更新 2026-11-16）积分版支持模型逐字
+# 「DeepSeek-V4-Pro、DeepSeek-V4-Flash-0731、GLM-5.2、GLM-5.1、Kimi-K2.6、MiniMax-M3」，
+# 调用 ID 沿用展示名形式（兑换页写作 minimax-M3）。
+# 天翼云侧无公开规格卡（AI 商店仅有 DeepSeek-V4-Pro / GLM-5.1，模型广场需登录）
+# → limit 仅继承 canonical 的 context、modalities 继承，待模型广场公开证据；
+# 能力字段按同目录先例 omit。
+# 积分兑换页（更新 2026-11-24）按输入量分段：输入 [0,512k] 1 积分 = 4,762 输入 / 1,190 输出
+# Token；输入 (512k,1M] 1 积分 = 2,381 输入 / 595 输出 Token。积分每百万 = 1,000,000 ÷ 每
+# Token 数 → 210 / 840.34 与 419.99 / 1680.67；分段用 cost_points.tiers when.input
+#（边界十进制，同腾讯 Token Plan MiniMax-M3 先例）。
+base_model = "minimax/minimax-m3"
+base_model_omit = ["reasoning", "temperature", "tool_call", "structured_output", "limit.output"]
+endpoints = ["openai", "anthropic"]
+doc = "https://www.ctyun.cn/document/11061839/11095143"
+
+[cost_points]
+label = "输入 ≤512k"
+per_tokens = 1_000_000
+input = 210
+output = 840.34
+
+[[cost_points.tiers]]
+label = "输入 ≤512k"
+input = 210
+output = 840.34
+
+[cost_points.tiers.when]
+type = "conditional"
+
+[cost_points.tiers.when.input]
+lte = 512_000
+
+[[cost_points.tiers]]
+label = "输入 >512k"
+input = 419.99
+output = 1680.67
+
+[cost_points.tiers.when]
+type = "conditional"
+
+[cost_points.tiers.when.input]
+gt = 512_000

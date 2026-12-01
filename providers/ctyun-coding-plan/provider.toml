@@ -9,7 +9,8 @@ doc = "https://www.ctyun.cn/document/11061839/11095143"
 models = "https://www.ctyun.cn/document/11061839/11095143"
 pricing = "https://www.ctyun.cn/document/11061839/11095143"
 api_key = "https://www.ctyun.cn/document/11061839/11092437"
-console = "https://ctxirang.ctyun.cn/maas/home"
+# 2026-12-01 套餐文档页显式链接编程套餐专属控制台页面（原为通用控制台首页）。
+console = "https://ctxirang.ctyun.cn/maas/codingPlan"
 
 [[endpoints]]
 id = "openai"
@@ -22,27 +23,31 @@ id = "anthropic"
 protocol = "anthropic-compatible"
 api = "https://ai.ctaigw.cn/coding"
 
+# 2026-12-01 套餐页（更新 2026-11-16）：在售为「编程Token Plan（积分版）」5 档，适用场景逐字
+# （Token 兑换数为官方参考值）；原「按Token计量」5 档（2500万/8000万/1.8亿/3.8亿/6.8亿 Tokens，
+# 同价）官方标注「老套餐即将下线，仅存量已订阅用户可续订，不支持新购」，不再列出。
+
 [[plans_cn]]
-name = "2500 万 Tokens"
+name = "3000 积分"
 price_month = 29
-usage = "入门体验，适合首次体验 AI 工具能力"
+usage = "入门体验，适合首次体验AI工具能力；约兑换1429万Token的minimax-m3，或462万Token的kimi-k2.6（参考值，以最终消耗为准）"
 
 [[plans_cn]]
-name = "8000 万 Tokens"
+name = "10000 积分"
 price_month = 89
-usage = "日常使用，适合处理基础的开发任务"
+usage = "日常使用，适合处理基础的开发任务；约兑换4762万Token的minimax-m3，或1538万Token的kimi-k2.6（参考值，以最终消耗为准）"
 
 [[plans_cn]]
-name = "1.8 亿 Tokens"
+name = "25000 积分"
 price_month = 199
-usage = "轻量开发，适合处理较为复杂的开发任务"
+usage = "轻量开发，适合处理较为复杂的开发任务；约兑换11905万Token的minimax-m3，或3846万Token的kimi-k2.6（参考值，以最终消耗为准）"
 
 [[plans_cn]]
-name = "3.8 亿 Tokens"
+name = "50000 积分"
 price_month = 399
-usage = "专业开发，适合处理复杂项目的开发任务"
+usage = "专业开发，适合处理复杂项目的开发任务；约兑换23810万Token的minimax-m3，或7692万Token的kimi-k2.6（参考值，以最终消耗为准）"
 
 [[plans_cn]]
-name = "6.8 亿 Tokens"
+name = "100000 积分"
 price_month = 699
-usage = "高频 AI 开发，适合处理复杂项目的持续迭代任务"
+usage = "高频AI开发，适合处理复杂项目的持续迭代任务；约兑换47619万Token的minimax-m3，或15385万Token的kimi-k2.6（参考值，以最终消耗为准）"

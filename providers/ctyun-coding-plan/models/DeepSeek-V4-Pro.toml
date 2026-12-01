@@ -1,0 +1,27 @@
+# 2026-12-01 收录：套餐页（更新 2026-11-16）积分版支持模型逐字
+# 「DeepSeek-V4-Pro、DeepSeek-V4-Flash-0731、GLM-5.2、GLM-5.1、Kimi-K2.6、MiniMax-M3」，
+# 调用 ID 沿用展示名形式。
+# 规格取 AI 商店公开卡（匿名可访问）：「模型类别 文本生成」「上下文长度 1M tokens（输出上限64k）」，
+# 进制沿用同目录 GLM-5.1 条目口径（200k→204_800、128k→131_072）→ 1_048_576 / 65_536；
+# 按卡片「文本生成」记纯文本输入（同 GLM-5.1 条目先例）；能力字段按同目录先例 omit。
+# 积分兑换页（更新 2026-11-24）：1 积分 = 1,111 输入 / 370 输出 Token，
+# 积分每百万 = 1,000,000 ÷ 每 Token 数 → 900.09 / 2702.7。
+base_model = "deepseek/deepseek-v4-pro"
+base_model_omit = ["reasoning", "temperature", "tool_call", "structured_output"]
+endpoints = ["openai", "anthropic"]
+doc = "https://www.ctyun.cn/document/11061839/11095143"
+
+attachment = false
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[cost_points]
+per_tokens = 1_000_000
+input = 900.09
+output = 2702.7

@@ -1,3 +1,7 @@
+# 2026-12-01 积分兑换页（更新 2026-11-24）按输入量分段：输入 [0,32k] 1 积分 = 1,667 输入 /
+# 417 输出 Token；输入 (32k,200k] 1 积分 = 1,250 输入 / 357 输出 Token。积分每百万 =
+# 1,000,000 ÷ 每 Token 数 → 599.88 / 2398.08 与 800 / 2801.12；分段用 cost_points.tiers
+# when.input（边界十进制，同腾讯 Token Plan MiniMax-M3 先例）。
 base_model = "zhipu/glm-5.1"
 base_model_omit = ["reasoning", "temperature", "tool_call", "structured_output"]
 endpoints = ["openai", "anthropic"]
@@ -12,3 +16,31 @@ output = 131_072
 [modalities]
 input = ["text"]
 output = ["text"]
+
+[cost_points]
+label = "输入 ≤32k"
+per_tokens = 1_000_000
+input = 599.88
+output = 2398.08
+
+[[cost_points.tiers]]
+label = "输入 ≤32k"
+input = 599.88
+output = 2398.08
+
+[cost_points.tiers.when]
+type = "conditional"
+
+[cost_points.tiers.when.input]
+lte = 32_000
+
+[[cost_points.tiers]]
+label = "输入 >32k"
+input = 800
+output = 2801.12
+
+[cost_points.tiers.when]
+type = "conditional"
+
+[cost_points.tiers.when.input]
+gt = 32_000
