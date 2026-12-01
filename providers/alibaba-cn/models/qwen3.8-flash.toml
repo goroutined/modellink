@@ -8,7 +8,9 @@
 # 价格国区原价 0.8/2.7/0.1，显式缓存创建 1.25（命中 0.1），无阶梯。
 base_model = "alibaba/qwen3.8-flash"
 endpoints = ["openai", "anthropic", "responses"]
-doc = "https://bailian.console.aliyun.com/cn-beijing/?tab=model#/model-market/detail/qwen3.8-flash"
+# 2026-12-01 用户决策：doc 统一指向 help.aliyun.com 公开型号详情页（无需登录），
+# 替换原需登录的百炼控制台链接。
+doc = "https://help.aliyun.com/zh/model-studio/qwen3-8-flash"
 structured_output = true
 temperature = true
 

@@ -7,7 +7,9 @@
 # 为东八区 22:00 至次日 8:00，其余时段为忙时。
 base_model = "deepseek/deepseek-v4.1-flash"
 endpoints = ["openai", "anthropic", "responses"]
-doc = "https://bailian.console.aliyun.com/cn-beijing/?tab=model#/model-market/detail/deepseek-v4.1-flash"
+# 2026-12-01 用户决策：doc 统一指向 help.aliyun.com 公开型号详情页（无需登录），
+# 替换原需登录的百炼控制台链接。
+doc = "https://help.aliyun.com/zh/model-studio/deepseek-v4-1-flash"
 temperature = true
 
 [[reasoning_options]]

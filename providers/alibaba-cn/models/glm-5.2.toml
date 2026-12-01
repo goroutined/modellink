@@ -1,6 +1,8 @@
 base_model = "zhipu/glm-5.2"
 endpoints = ["openai", "anthropic", "responses"]
-doc = "https://bailian.console.aliyun.com/cn-beijing/?tab=model#/model-market/detail/glm-5.2"
+# 2026-12-01 用户决策：doc 统一指向 help.aliyun.com 公开型号详情页（无需登录），
+# 替换原需登录的百炼控制台链接。
+doc = "https://help.aliyun.com/zh/model-studio/glm-5-2"
 
 [[reasoning_options]]
 type = "toggle"

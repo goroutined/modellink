@@ -1,5 +1,7 @@
 base_model = "moonshot/kimi-k3"
-doc = "https://bailian.console.aliyun.com/cn-beijing/?tab=model#/model-market/detail/kimi%2Fkimi-k3?serviceSite=asia-pacific-china"
+# 2026-12-01 用户决策：doc 统一指向 help.aliyun.com 公开型号详情页（无需登录），
+# 替换原需登录的百炼控制台链接。
+doc = "https://help.aliyun.com/zh/model-studio/kimi-k3"
 
 [interleaved]
 field = "reasoning_content"

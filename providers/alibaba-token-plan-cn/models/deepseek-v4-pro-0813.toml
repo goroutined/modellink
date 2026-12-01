@@ -1,6 +1,7 @@
 base_model = "deepseek/deepseek-v4-pro-0813"
 endpoints = ["openai", "responses"]
-doc = "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview"
+# 2026-12-01 用户决策：doc 由套餐总览页改为 help.aliyun.com 公开型号详情页。
+doc = "https://help.aliyun.com/zh/model-studio/deepseek-v4-pro"
 
 [limit]
 output = 393_216
