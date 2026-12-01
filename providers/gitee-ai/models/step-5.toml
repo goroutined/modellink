@@ -1,0 +1,23 @@
+# 2026-12-01 上架（服务 34302，清单 total 244）。operations 计费 prompt_cache_tokens
+# 四价（specified 口径 7/20/0.7/7，与阶跃官方 7/20/0.70 一致，off_peak 无时段窗口）；
+# params 含 temperature（默认 0.7、范围 0~1）、tools、enable_thinking（平台默认 false，
+# 「是否启用思考模式」）、messages[].content[].image_url；remark 逐字「Step 5 是 StepFun
+# 面向真实任务的新一代旗舰基模…原生支持文本、图片和视频输入，提供 1M tokens 上下文窗口」；
+# tags 仅 1M/64K（上下文/最大输出），无输入上限标签，limit.input 按 Qwen4-Max 先例 omit；
+# context/output 与 canonical 十进制口径一致，继承；模态继承；无 response_format
+# 参数，structured_output 按 Gitee 无证据惯例 omit。
+base_model = "stepfun/step-5"
+base_model_omit = ["structured_output", "limit.input"]
+doc = "https://moark.com/serverless-api?service=34302"
+temperature = true
+
+[[reasoning_options]]
+type = "toggle"
+field = "enable_thinking"
+endpoints = ["openai"]
+
+[cost_cn]
+input = 7
+output = 20
+cache_read = 0.7
+cache_write = 7
