@@ -5,8 +5,9 @@ doc = "https://cloud.tencent.com/document/product/1823/130119"
 attachment = true
 reasoning = true
 
-# 套餐成员、模态和协议以以上套餐页为准；长度参考腾讯精确型号指南：
-# https://cloud.tencent.com/document/product/1823/132061
+# 套餐成员和协议以以上套餐页为准；长度与模态参考腾讯精确型号指南 132061：
+# glm-5.3-flash 行逐字「支持图片、视频、文件」，Token Plan 调用的即 TokenHub 模型服务，
+# 与同源 TokenHub 条目同口径。2026-12-03 补 pdf（此前只写图片、视频为既有缺口）。
 # 2026-11-27 复核 133811：个人版刊例价已发布（16/56/4.6 积分每百万，
 # 即 0.8/2.8/0.23 元），补录 cost_points；限时优惠行（11.2/39.2/3.22）不入库。
 [limit]
@@ -14,7 +15,7 @@ context = 1_000_000
 output = 131_072
 
 [modalities]
-input = ["text", "image", "video"]
+input = ["text", "image", "video", "pdf"]
 output = ["text"]
 
 [cost_points]

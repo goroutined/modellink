@@ -1,0 +1,21 @@
+# 2026-12-03 收录：PPIO 目录（ai-computing/llm-api）新增 zai-org/glm-5.4（标 NEW）。
+# 目录 flight data 逐字：context_size 1048576、max_output_tokens 131072、输入模态
+# text/image/video（无 pdf，显式覆盖 canonical）、三协议、function-calling /
+# structured-outputs / reasoning、is_tiered_billing=false、time_window_pricing=null；
+# 价格 8/28/缓存命中 2（缓存创建 0），origin 同值、isDiscount=false。
+base_model = "zhipu/glm-5.4"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://ppio.com/model/zai-org/glm-5.4"
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[modalities]
+input = ["text", "image", "video"]
+output = ["text"]
+
+[cost_cn]
+input = 8
+output = 28
+cache_read = 2

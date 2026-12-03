@@ -1,0 +1,27 @@
+# 2026-12-03 收录：130051 新增 GLM-5.4 行（深度思考/结构化输出/Function Calling/
+# Cache 缓存/多模态理解，1M/1M/128k），130079 三协议全支持，130055 按量价 8/28/2 无峰谷。
+# 模态以 GLM 精确调用指南 132061 为准：glm-5.4 行明写「支持图片、视频、文件」，
+# 与 canonical（含 pdf）一致；130051 图例「图片、视频理解」只是通用能力标签，不据此收敛。
+# 132061 思考深度段明写 reasoning_effort 仅 glm-5.2/5.3/5.3-flash/5.3-flashx 支持，
+# 「其他 GLM 模型请使用 thinking 字段控制」→ glm-5.4 只落 toggle，不落 effort。
+base_model = "zhipu/glm-5.4"
+endpoints = ["openai", "responses", "anthropic"]
+doc = "https://cloud.tencent.com/document/product/1823/132061"
+
+[[reasoning_options]]
+type = "toggle"
+field = "thinking.type"
+endpoints = ["openai"]
+
+[interleaved]
+field = "reasoning_content"
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 131_072
+
+[cost_cn]
+input = 8
+output = 28
+cache_read = 2
