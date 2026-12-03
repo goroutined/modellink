@@ -1,6 +1,6 @@
 base_model = "moonshot/kimi-k3.1-pro"
 name = "Kimi K3.1 Pro 1024"
-endpoints = ["openai", "responses"]
+endpoints = ["openai", "responses", "anthropic"]
 doc = "https://ark.volcengine.com/region:cn-beijing/model/detail?name=kimi-k3-1-pro"
 structured_output = true
 

@@ -1,6 +1,6 @@
 base_model = "bytedance/doubao-seed-2.0-pro"
 name = "Doubao Seed 2.0 Pro 0215（即将下线）"
-endpoints = ["openai", "responses"]
+endpoints = ["openai", "responses", "anthropic"]
 doc = "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-0-pro"
 temperature = false
 structured_output = true

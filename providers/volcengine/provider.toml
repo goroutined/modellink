@@ -21,3 +21,12 @@ default = true
 id = "responses"
 protocol = "openai-responses"
 api = "https://ark.cn-beijing.volces.com/api/v3"
+
+# 2026-12-03 新增：Messages API 文档请求地址 POST /api/compatible/v1/messages，
+# 鉴权 x-api-key（同 ARK_API_KEY）；Anthropic SDK 自拼 /v1/messages，故 base 不带 /v1，
+# 与 volcengine-coding-plan（/api/coding）、volcengine-agent-plan（/api/plan）同写法。
+# 逐型号是否支持以 1330310 模型列表协议表为准（doubao-seed-2-0-lite/mini-260428 无 Messages API）。
+[[endpoints]]
+id = "anthropic"
+protocol = "anthropic-compatible"
+api = "https://ark.cn-beijing.volces.com/api/compatible"

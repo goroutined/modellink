@@ -1,5 +1,5 @@
 base_model = "bytedance/doubao-seed-2.1-lite"
-endpoints = ["openai", "responses"]
+endpoints = ["openai", "responses", "anthropic"]
 doc = "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-1-lite"
 
 [[reasoning_options]]

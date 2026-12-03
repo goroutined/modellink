@@ -1,0 +1,43 @@
+# 2026-12-03 收录：1330310 模型列表新增 glm-5-4-261123（深度思考/文本生成/多模态理解/
+# 工具调用/结构化输出；上下文 1024K、最大输入 1024K、最大回答 128K、最大思维链 128K），
+# 1544106 按量价 8/28、缓存命中 2（缓存存储 0.017 元/M token/小时按目录惯例不入 cost_cn）。
+# 1449737 深度思考文档：glm-5-4-261123 与 glm-5-3-flash-260828 同行——thinking 仅 enabled
+#（始终启用，不支持禁用），effort 默认 max，none/minimal/low→low、medium/high→high、
+# xhigh/max→max，与 glm-5-3-flash-260828 条目同构。
+# 2026-12-03 补 anthropic：1330310 协议表本型号列 Responses / Chat / Messages 三项，
+# provider 同日新增 /api/compatible 端点。Messages 侧思考参数（thinking.type /
+# output_config.effort）为平台级说明，逐型号档位无明文，按「不做协议间推导」不写。
+# temperature 不写：1330310 / 1544106 / 1449737 均未提及，新版详情页无调用示例字样，
+# 通用 Chat API 参数不作为型号级依据，保持未知（canonical 亦无该字段）。
+base_model = "zhipu/glm-5.4"
+endpoints = ["openai", "responses", "anthropic"]
+doc = "https://ark.volcengine.com/region:cn-beijing/model/detail?name=glm-5-4"
+structured_output = true
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["low", "high", "max"]
+default = "max"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning.effort"
+endpoints = ["responses"]
+values = ["low", "high", "max"]
+default = "max"
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 131_072
+
+[modalities]
+input = ["text", "image", "video", "pdf"]
+output = ["text"]
+
+[cost_cn]
+input = 8
+output = 28
+cache_read = 2

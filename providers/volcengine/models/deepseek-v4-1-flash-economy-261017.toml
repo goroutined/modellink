@@ -1,7 +1,7 @@
 # 经济版：价格页独立「deepseek-v4-1-flash经济版」行，常规版 8 折；能力与限流按模型清单与常规版同构。
 base_model = "deepseek/deepseek-v4.1-flash-1017"
 name = "DeepSeek V4.1 Flash 1017 Economy"
-endpoints = ["openai", "responses"]
+endpoints = ["openai", "responses", "anthropic"]
 doc = "https://ark.volcengine.com/region:cn-beijing/model/detail?name=deepseek-v4-1-flash-economy"
 structured_output = true
 

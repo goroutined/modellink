@@ -1,5 +1,5 @@
 base_model = "zhipu/glm-5.3-flash"
-endpoints = ["openai", "responses"]
+endpoints = ["openai", "responses", "anthropic"]
 doc = "https://ark.volcengine.com/region:cn-beijing/model/detail?name=glm-5-3-flash"
 structured_output = true
 temperature = true

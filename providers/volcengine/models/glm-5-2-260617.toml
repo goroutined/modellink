@@ -1,6 +1,6 @@
 base_model = "zhipu/glm-5.2"
 base_model_omit = ["temperature"]
-endpoints = ["openai", "responses"]
+endpoints = ["openai", "responses", "anthropic"]
 doc = "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=glm-5-2"
 structured_output = false
 
