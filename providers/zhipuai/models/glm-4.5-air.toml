@@ -1,5 +1,7 @@
 base_model = "zhipu/glm-4.5-air"
-endpoints = ["openai"]
+# 2026-12-03 补齐 anthropic/responses：智谱 Claude 兼容页「调用时使用智谱模型编码即可」
+# 与 Response API 页「model：模型编码，例如 glm-5.4」均为平台级口径，无逐型号限制。
+endpoints = ["openai", "anthropic", "responses"]
 doc = "https://docs.bigmodel.cn/cn/guide/models/text/glm-4.5"
 
 [[reasoning_options]]

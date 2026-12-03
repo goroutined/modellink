@@ -1,6 +1,8 @@
 base_model = "zhipu/glm-5.3-flash"
 name = "GLM-5.3-FlashX"
-endpoints = ["openai"]
+# 2026-12-03 补齐 anthropic/responses：智谱 Claude 兼容页「调用时使用智谱模型编码即可」
+# 与 Response API 页「model：模型编码，例如 glm-5.4」均为平台级口径，无逐型号限制。
+endpoints = ["openai", "anthropic", "responses"]
 doc = "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash"
 
 [[reasoning_options]]
@@ -8,4 +10,13 @@ type = "effort"
 field = "reasoning_effort"
 endpoints = ["openai"]
 values = ["low", "high", "max"]
+default = "max"
+
+# 2026-12-03 补 Response API 侧 effort：平台级文档口径（effort 默认 max，none/minimal
+# 放弃思考、low/medium 映射为 high、xhigh 映射为 max），与 glm-5.3 条目同构。
+[[reasoning_options]]
+type = "effort"
+field = "reasoning.effort"
+endpoints = ["responses"]
+values = ["none", "minimal", "low", "medium", "high", "xhigh", "max"]
 default = "max"
