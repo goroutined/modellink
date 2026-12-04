@@ -1,0 +1,28 @@
+# 2026-12-04 收录：M Plan 概览页可用模型表语言模型行四档（Go/Explore/Build/Scale）
+# 均为「M4 M3.1 Flash」；「Go、Explore 和 Build 中，M4、图片和视频模型仅消耗周额度；
+# 其他模型同时消耗 5 小时额度和周额度」「Scale 所有模型仅受周额度限制」。
+# 思考深度五档默认 max、不支持关闭，与按量渠道同构；订阅制无按量价格，不写 cost_cn。
+base_model = "minimax/minimax-m4"
+description = "M Plan 四档（Go/Explore/Build/Scale）均可用的当前旗舰文本模型。"
+endpoints = ["openai", "anthropic"]
+doc = "https://platform.minimaxi.com/docs/m-plan/intro"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["low", "medium", "high", "xhigh", "max"]
+default = "max"
+
+[[reasoning_options]]
+type = "effort"
+field = "output_config.effort"
+endpoints = ["anthropic"]
+values = ["low", "medium", "high", "xhigh", "max"]
+default = "max"
+
+[interleaved]
+field = "reasoning_content"
+
+[provider.body]
+reasoning_split = true

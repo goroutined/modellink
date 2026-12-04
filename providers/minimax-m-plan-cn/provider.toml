@@ -36,3 +36,12 @@ usage = "每天使用，日常辅助编程、写作与资料整理，处理多�
 name = "Build"
 price_month = 469
 usage = "高频使用，处理长上下文、复杂的编程任务或大量多模态创作。"
+
+# 2026-12-04 新增 Scale 档：概览页「订阅分为 Go、Explore、Build 和 Scale 四个档位」，
+# 用量「33 倍」「重度使用，推进大型项目开发、深入调研或密集的多模态创作」。
+# 月付页（已结束活动页）只列 Go/Explore/Build 原价，Scale 月价取自购买页
+# www.minimax.cn/m-plan 「连续包月」标签实际显示 ￥1,299/月（2026-12-04 渲染读取）。
+[[plans_cn]]
+name = "Scale"
+price_month = 1299
+usage = "重度使用，推进大型项目开发、深入调研或密集的多模态创作。"

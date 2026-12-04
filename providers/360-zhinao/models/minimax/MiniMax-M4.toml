@@ -1,0 +1,19 @@
+# 2026-12-04 收录（详情页发布 2026/12/3）。官方详情页逐字：输入 ¥5、输出 ¥20、
+# 缓存读取 ¥0.3（每 1M tokens），缓存写入「-」；上下文窗口 1,000,000、最大输出长度
+# 524,288；供应商 MiniMax 行「推理 始终推理」；响应格式 OpenAI Chat Completions、
+# OpenAI Responses、Anthropic Messages（结构化数据 supportedProtocols 三项均原生）。
+# 结构化数据 supportedParameters 仅 temperature/top_p/top_k（无 tools / response_format），
+# tool_call/structured_output 按目录既有惯例处理（同 M3.1-Flash 条目：omit structured_output）。
+base_model = "minimax/minimax-m4"
+base_model_omit = ["structured_output"]
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://ai.360.com/open/zh/models/minimax/MiniMax-M4"
+
+[limit]
+context = 1_000_000
+output = 524_288
+
+[cost_cn]
+input = 5
+output = 20
+cache_read = 0.3

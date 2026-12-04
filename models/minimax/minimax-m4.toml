@@ -1,0 +1,28 @@
+# 2026-12-04 收录：MiniMax 当前旗舰。官方模型调用页逐字：「总参数 2.74T、单 Token 激活
+# 66B 参数的原生多模态模型，支持 1M 上下文」；「M4 已在 MiniMax API、M Plan 和 MiniMax
+# Code 上线，模型权重将于稍后开放」→ open_weights 取 false，待权重开放后复核。
+# 原厂未公布最大输出上限，canonical 不写 limit.output（转售商条目层各自落）。
+# effort 可取 low/medium/high/xhigh/max，省略默认 max；深度思考不支持关闭
+#（thinking disabled 或 effort none 返回 400）。temperature 固定 1 传入不生效，
+# 属平台侧行为，不在 canonical 声明。官方未提及结构化输出，不推导。
+name = "MiniMax M4"
+description = "MiniMax 总参数 2.74T、单 Token 激活 66B 的原生多模态旗舰模型，支持 1M 上下文与五档可调思考深度，面向编程、专业知识、智能体与多模态创作任务。"
+family = "minimax"
+release_date = "2026-12-03"
+last_updated = "2026-12-04"
+attachment = true
+reasoning = true
+tool_call = true
+open_weights = false
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = ["text", "image", "video"]
+output = ["text"]
+
+[[links]]
+label = "MiniMax 模型调用文档"
+url = "https://platform.minimaxi.com/docs/guides/text-generation"
+type = "docs"

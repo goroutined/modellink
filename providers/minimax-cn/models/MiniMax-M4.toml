@@ -1,0 +1,41 @@
+# 2026-12-04 收录：官方模型调用页支持模型表新增 MiniMax-M4（1,000,000 上下文），
+# 按量价格页 5.00/20.00/0.30（元每百万 tokens）。Responses 协议依据官方 Responses
+# API 文档（/v1/responses，示例均为 MiniMax-M4，reasoning.effort）。
+# 思考深度 low/medium/high/xhigh/max 省略默认 max；不支持关闭（disabled / none 返回 400）。
+# temperature 固定 1、top_p 固定 0.95，传入不生效（官方 Anthropic SDK 兼容性表「忽略」）。
+base_model = "minimax/minimax-m4"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://platform.minimaxi.com/docs/guides/text-generation"
+temperature = false
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["low", "medium", "high", "xhigh", "max"]
+default = "max"
+
+[[reasoning_options]]
+type = "effort"
+field = "output_config.effort"
+endpoints = ["anthropic"]
+values = ["low", "medium", "high", "xhigh", "max"]
+default = "max"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning.effort"
+endpoints = ["responses"]
+values = ["low", "medium", "high", "xhigh", "max"]
+default = "max"
+
+[interleaved]
+field = "reasoning_content"
+
+[provider.body]
+reasoning_split = true
+
+[cost_cn]
+input = 5
+output = 20
+cache_read = 0.3

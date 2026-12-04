@@ -4,7 +4,8 @@
 # 深度思考强制开启（disabled 返回 400，无开关），思考深度五档可调，默认 max；
 # thinking 内容经 reasoning_content 单独提供（reasoning_split=false 暂不支持）。
 base_model = "minimax/minimax-m3.1-flash"
-description = "M Plan 套餐当前唯一的文本模型，Go/Explore/Build 三档均可用。"
+# 2026-12-04 M4 上线后不再唯一，四档（含新增 Scale）均可用。
+description = "M Plan 四档（Go/Explore/Build/Scale）均可用的轻量文本模型。"
 endpoints = ["openai", "anthropic"]
 doc = "https://platform.minimaxi.com/docs/m-plan/intro"
 
