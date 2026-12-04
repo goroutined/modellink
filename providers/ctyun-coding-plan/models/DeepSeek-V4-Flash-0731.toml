@@ -6,7 +6,10 @@ base_model_omit = ["reasoning", "temperature", "tool_call", "structured_output",
 endpoints = ["openai", "anthropic"]
 doc = "https://www.ctyun.cn/document/11061839/11095143"
 
+# 2026-12-04 积分兑换页（11092368，更新 2026-12-04 01:00）首次给出缓存命中兑换率，
+# 补 cache_read；换算口径同 input/output（1,000,000 ÷ 每 token 数，两位小数）。
 [cost_points]
 per_tokens = 1_000_000
 input = 300.03
 output = 900.09
+cache_read = 30.00

@@ -13,16 +13,20 @@ base_model_omit = ["reasoning", "temperature", "tool_call", "structured_output",
 endpoints = ["openai", "anthropic"]
 doc = "https://www.ctyun.cn/document/11061839/11095143"
 
+# 2026-12-04 积分兑换页（11092368，更新 2026-12-04 01:00）首次给出缓存命中兑换率，
+# 补 cache_read；换算口径同 input/output（1,000,000 ÷ 每 token 数，两位小数）。
 [cost_points]
 label = "输入 ≤512k"
 per_tokens = 1_000_000
 input = 210
 output = 840.34
+cache_read = 42.00
 
 [[cost_points.tiers]]
 label = "输入 ≤512k"
 input = 210
 output = 840.34
+cache_read = 42.00
 
 [cost_points.tiers.when]
 type = "conditional"
@@ -34,6 +38,7 @@ lte = 512_000
 label = "输入 >512k"
 input = 419.99
 output = 1680.67
+cache_read = 84.00
 
 [cost_points.tiers.when]
 type = "conditional"

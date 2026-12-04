@@ -17,16 +17,20 @@ output = 131_072
 input = ["text"]
 output = ["text"]
 
+# 2026-12-04 积分兑换页（11092368，更新 2026-12-04 01:00）首次给出缓存命中兑换率，
+# 补 cache_read；换算口径同 input/output（1,000,000 ÷ 每 token 数，两位小数）。
 [cost_points]
 label = "输入 ≤32k"
 per_tokens = 1_000_000
 input = 599.88
 output = 2398.08
+cache_read = 130.01
 
 [[cost_points.tiers]]
 label = "输入 ≤32k"
 input = 599.88
 output = 2398.08
+cache_read = 130.01
 
 [cost_points.tiers.when]
 type = "conditional"
@@ -38,6 +42,7 @@ lte = 32_000
 label = "输入 >32k"
 input = 800
 output = 2801.12
+cache_read = 200.00
 
 [cost_points.tiers.when]
 type = "conditional"
