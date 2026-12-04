@@ -1,6 +1,8 @@
 base_model = "deepseek/deepseek-v4-pro-0813"
 base_model_omit = ["temperature"]
-name = "DeepSeek V4 Pro 0813（deepseek/deepseek-v4-pro-0813）"
+name = "DeepSeek V4 Pro 0813（deepseek/deepseek-v4-pro-0813）（即将下线）"
+# 2026-12-04 官方 130060 标注「将于2026年12月10日下线」，按 2026-11-05 用户政策加展示名
+# 后缀，行消失后再删条目。TokenHub 侧同 ID 行（130051/130079）无下线标注，不加后缀。
 endpoints = ["openai", "anthropic"]
 doc = "https://cloud.tencent.com/document/product/1823/130060"
 
