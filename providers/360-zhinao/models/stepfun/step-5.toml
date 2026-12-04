@@ -1,0 +1,21 @@
+# 2026-12-04 收录（详情页发布 2026/11/30）。官方详情页逐字：推理「可切换推理」；
+# 支持的参数仅 temperature/top_p/top_k（无 tools/tool_choice/response_format），
+# tool_call/structured_output 按 360 侧无证据惯例 omit；响应格式 OpenAI Chat Completions、
+# OpenAI Responses（兼容）、Anthropic Messages（兼容）；上下文 1,000,000、最大输出 64,000；
+# 价格 ¥7 / ¥20 / 缓存读取 ¥0.7（每 1M tokens），缓存写入「-」。
+base_model = "stepfun/step-5"
+# 输入上限 360 结构化数据未发布（仅 contextLength/maxCompletionTokens），随惯例省略。
+base_model_omit = ["tool_call", "structured_output", "limit.input"]
+endpoints = ["openai", "responses", "anthropic"]
+doc = "https://ai.360.com/open/zh/models/stepfun/step-5"
+reasoning = true
+temperature = true
+
+[limit]
+context = 1_000_000
+output = 64_000
+
+[cost_cn]
+input = 7
+output = 20
+cache_read = 0.7
