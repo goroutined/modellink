@@ -1,0 +1,19 @@
+# 2026-12-05 收录：PPIO 目录（ai-computing/llm-api）新增 minimax/minimax-m4（NEW / HOT）。
+# 目录 flight data 逐字：context_size 1000000、max_output_tokens 262144、输入模态
+# text/image/video、三协议、function-calling / structured-outputs / reasoning、
+# is_tiered_billing=false、time_window_pricing=null；价格 5/20/缓存命中 0.3
+#（缓存创建 0），origin 同值、isDiscount=false。
+base_model = "minimax/minimax-m4"
+base_model_omit = ["temperature", "interleaved"]
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://ppio.com/model/minimax/minimax-m4"
+structured_output = true
+
+[limit]
+context = 1_000_000
+output = 262_144
+
+[cost_cn]
+input = 5
+output = 20
+cache_read = 0.3
