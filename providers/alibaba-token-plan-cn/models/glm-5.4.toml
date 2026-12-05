@@ -1,0 +1,16 @@
+# 2026-12-05 收录：套餐总览页「智谱 AI」段新增「glm-5.4 推理模型、视觉理解、文本生成」
+#（glm-5.3 / glm-5.2 仅「推理模型、文本生成」）。套餐总览未给长度，限制取按量型号页
+#（上下文 1048576 / 最大输出 131072；与按量渠道条目同口径）。「视觉理解」→ 输入模态
+# 显式写 text+image（不继承 canonical 的 video/pdf，与按量渠道同口径）。
+base_model = "zhipu/glm-5.4"
+endpoints = ["openai", "responses"]
+doc = "https://help.aliyun.com/zh/model-studio/glm-5-4"
+reasoning = true
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]

@@ -1,0 +1,51 @@
+# 2026-12-05 收录：昨日挂起项转正（国区控制台模型接口 12-04 已有记录）。
+# 官方型号页（华北2）逐字：输入模态 Text Image、输出 Text；Function Calling / 结构化输出 /
+# 前缀续写 / cache 缓存支持，联网搜索 / 批量推理不支持；最大输入 1048576、最大输出 131072、
+# 上下文 1048576、思考模式下同值、最大思维链 131072；价格 8 / 28 / 2 元每百万。
+# 模态显式覆盖为 text+image：canonical 含 video/pdf，阿里侧型号页无对应能力项。
+# 思考参数阿里侧无精确章节（deep-thinking 支持模型表未列 glm-5.4，型号页仅给「思考模式下」
+# 限制值）；档位与默认按智谱官方思考文档（glm-5.4 仅支持 low/high/max、默认 max、不支持
+# 关闭），与同目录 glm-5.3 条目同构，Responses 侧为兼容映射七值。
+# limit.context 取国区控制台接口 maxContextWindow=1048576（与型号页「上下文长度 1048576」
+# 一致）。注意 glm-5.3 条目的 1_000_000 是其自身接口值，glm-5.4 不可套用该口径。
+base_model = "zhipu/glm-5.4"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://help.aliyun.com/zh/model-studio/glm-5-4"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["low", "high", "max"]
+default = "max"
+
+[[reasoning_options]]
+type = "effort"
+field = "output_config.effort"
+endpoints = ["anthropic"]
+values = ["low", "high", "max"]
+default = "max"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning.effort"
+endpoints = ["responses"]
+values = ["none", "minimal", "low", "medium", "high", "xhigh", "max"]
+default = "max"
+
+[interleaved]
+field = "reasoning_content"
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 131_072
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]
+
+[cost_cn]
+input = 8
+output = 28
+cache_read = 2
