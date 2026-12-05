@@ -1,6 +1,8 @@
 # 2026-12-04 收录：130051（更新 2026-12-03 23:07）新增 MiniMax-M4 行（深度思考/Function
 # Calling/Cache 缓存/多模态理解，1M/1M/512k），130079 三协议全支持，130055 按量价
-# 5/20/0.3 无峰谷、无缓存写入。512k 按目录二进制口径记 524_288（与同页 M3.1-Flash 一致）。
+# 5/20/0.3 无峰谷、无缓存写入。
+# 2026-12-05 官方修正：130051（12-04 21:02 更新）该行最大输出由 512k 改为 256k，
+# limit.output 同步由 524_288 改为 262_144（二进制口径；同页 M3.1-Flash 仍为 512k）。
 base_model = "minimax/minimax-m4"
 base_model_omit = ["temperature", "interleaved"]
 endpoints = ["openai", "responses", "anthropic"]
@@ -9,7 +11,7 @@ doc = "https://cloud.tencent.com/document/product/1823/130051"
 [limit]
 context = 1_000_000
 input = 1_000_000
-output = 524_288
+output = 262_144
 
 [cost_cn]
 input = 5

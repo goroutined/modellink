@@ -1,4 +1,7 @@
 base_model = "tencent/hy3"
-name = "Hy3 Preview（自动路由至 Hy3）"
+name = "Hy3 Preview（自动路由至 Hy3）（即将下线）"
+# 2026-12-05 官方 130060 Hy Token Plan 段标注「Hy3（将于2026年12月30日下线）」，
+# hy3 / hy3-preview / hy3-202608 三个 ID 同属该行，按 2026-11-05 用户政策加展示名后缀，
+# 行消失后再删条目。TokenHub 按量侧无下线标注，不加后缀。
 endpoints = ["openai", "anthropic"]
 doc = "https://cloud.tencent.com/document/product/1823/130060"

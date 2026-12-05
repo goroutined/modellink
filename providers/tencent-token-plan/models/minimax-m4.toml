@@ -1,0 +1,19 @@
+# 2026-12-05 收录：130060 通用 Token Plan 型号表新增 MiniMax-M4。
+# 刊例价（133811）100/400/6 积分每百万（5/20/0.3 元），无峰谷、无 cache_write 行；
+# 限时优惠行不入库。长度与模态证据同 TokenHub 模型列表（130051，12-04 更新）：
+# 1M/1M/256k，多模态理解；256k 按目录二进制口径 262_144（与同源 TokenHub 条目一致）。
+base_model = "minimax/minimax-m4"
+base_model_omit = ["temperature", "interleaved"]
+endpoints = ["openai", "anthropic"]
+doc = "https://cloud.tencent.com/document/product/1823/133811"
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 262_144
+
+[cost_points]
+per_tokens = 1_000_000
+input = 100
+output = 400
+cache_read = 6

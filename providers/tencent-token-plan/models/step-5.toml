@@ -1,0 +1,18 @@
+# 2026-12-05 收录：130060 通用 Token Plan 型号表新增 Step 5。
+# 刊例价（133811）140/400/14 积分每百万（7/20/0.7 元），无峰谷、无 cache_write 行；
+# 限时优惠行（77/220/7.7）不入库。长度与模态证据同 TokenHub 模型列表（130051）：1M/1M/64k，
+# 64k 按目录二进制口径 65_536（与同源 TokenHub 条目一致）。Token Plan 侧思考开关无证据，不写。
+base_model = "stepfun/step-5"
+endpoints = ["openai", "anthropic"]
+doc = "https://cloud.tencent.com/document/product/1823/133811"
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 65_536
+
+[cost_points]
+per_tokens = 1_000_000
+input = 140
+output = 400
+cache_read = 14

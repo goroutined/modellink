@@ -1,11 +1,11 @@
 # 2026-12-03 收录：130051 新增 Step 5 正式版行（深度思考/结构化输出/Function Calling/
 # Cache 缓存/多模态理解，1M/1M/64k），130055 按量价 7/20/0.7 无峰谷。
-# 130079 协议矩阵暂无 Step 5 正式版行（同系列 Step 5 Preview 为 openai+anthropic、
-# Responses ❌），概述虽声明全模型兼容 Anthropic，但无正式版行，按矩阵只落 openai，
-# 待矩阵同步后补。腾讯无 Step 专属调用指南，思考开关参数无证据不写；思维链承载
-# 按 130079 平台级说明（OpenAI 路径 reasoning_content）落 interleaved。
+# 2026-12-05 补协议：130079（12-04 21:02 更新）协议矩阵新增正式版行
+#「Step 5 step-5 ✅ ✅ ✅」（Chat Completions / Responses / Anthropic；同系列 Preview 仍为
+# ✅ ❌ ✅），endpoints 补齐三协议。腾讯无 Step 专属调用指南，思考开关参数无证据不写；
+# 思维链承载按 130079 平台级说明（OpenAI 路径 reasoning_content）落 interleaved。
 base_model = "stepfun/step-5"
-endpoints = ["openai"]
+endpoints = ["openai", "responses", "anthropic"]
 doc = "https://cloud.tencent.com/document/product/1823/130051"
 
 [interleaved]
