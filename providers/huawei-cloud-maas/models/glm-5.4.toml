@@ -1,0 +1,38 @@
+# 2026-12-06 收录：模型列表（model_list_0001）文本生成与深度思考两表均新增 glm-5.4 行，
+# 逐字「深度思考（不可关闭） Function Call 前缀缓存 图像理解；上下文长度 1M、最大输入 1M、
+# 最大输出 128K、最大思维链 128K」。OpenAI / Anthropic 兼容接口（12-04 更新）支持的模型表
+# 均列 GLM-5.4（西南-贵阳一）；reasoning_effort 两协议同字段，GLM-5.4、GLM-5.3 取值
+# max（默认值）/ high / low；思考控制开关「GLM-5.4 GLM-5.3 | 深度思考 | 不支持关闭」
+#（Anthropic 侧 thinking.type 默认且仅 enabled）；工具调用支持表「GLM-5.4 | auto」
+#（支持 Function Call，仅 tool_choice 取值受限，tool_call 保持继承）。
+# 全页无 response_format 字样，结构化输出按同目录 glm-5.3 惯例 omit。
+# 模态显式收敛为 text+image：华为仅标「图像理解」（JPG/JPEG/PNG），canonical 的 video/pdf
+# 在华为侧无证据。价格表（12-03 更新）：GLM-5.4 | 否 | - | - | 2 | 8 | 28，无忙闲时。
+base_model = "zhipu/glm-5.4"
+base_model_omit = ["structured_output"]
+endpoints = ["openai", "anthropic"]
+doc = "https://support.huaweicloud.com/model-call-maas/model-call-021.html"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai", "anthropic"]
+values = ["low", "high", "max"]
+default = "max"
+
+[interleaved]
+field = "reasoning_content"
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 131_072
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]
+
+[cost_cn]
+input = 8
+output = 28
+cache_read = 2
