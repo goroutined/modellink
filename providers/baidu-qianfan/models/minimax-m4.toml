@@ -1,0 +1,23 @@
+# 2026-12-08 收录：模型列表（12-07 更新）「文本生成 → MiniMax系列」新增
+#「MiniMax-M4 MiniMax-M4 minimax-m4 1M 1M [1,262144] RPM = 60 TPM = 1000000」；
+# 价格页（12-07 更新）「输入 0.005 / 命中缓存 0.0003 / 输出 0.02 元每千 tokens」，无忙闲时段。
+# 百度侧该型号仅在「文本生成」表，未列入「深度思考」与「视觉理解」表；模型 API /
+# Function Calling / 结构化输出 / 深度思考参数等文档均 0 命中：
+# - reasoning 按百度侧无证据 omit（原厂为强制思考模型，待百度「深度思考」表补列后恢复继承）；
+# - temperature / tool_call / structured_output 按目录惯例 omit；
+# - 模态继承 canonical，不显式收敛（同 kimi-k2.6、glm-5.3-flash 条目；「视觉理解」表只列
+#   专门的 VL 模型，不在该表不等于不支持图片输入）。
+base_model = "minimax/minimax-m4"
+base_model_omit = ["reasoning", "temperature", "tool_call", "structured_output"]
+endpoints = ["openai", "anthropic"]
+doc = "https://cloud.baidu.com/doc/qianfan/s/rmh4stp0j"
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 262_144
+
+[cost_cn]
+input = 5
+output = 20
+cache_read = 0.3
