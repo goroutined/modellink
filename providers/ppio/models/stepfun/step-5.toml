@@ -1,0 +1,19 @@
+# 2026-12-08 收录：PPIO 目录（ai-computing/llm-api）新增 stepfun/step-5（正式版，
+# 标 NEW / HOT / 满血版）。目录 flight data 逐字：context_size 1000000、max_output_tokens
+# 64000、输入模态 Text/Image/Video（与 canonical 一致直接继承）、endpoints chat/completions
+# + anthropic + responses（较 preview 多 responses）、7/20/缓存命中 0.7 每 Mt（缓存创建 0），
+# origin 同值、isDiscount=false、无阶梯无时段；Function Calling / 结构化输出 / reasoning
+# 官方标注支持。输入上限与温度支持官方未说明，随 PPIO 惯例省略。
+base_model = "stepfun/step-5"
+base_model_omit = ["temperature", "limit.input"]
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://ppio.com/model/stepfun/step-5"
+
+[limit]
+context = 1_000_000
+output = 64_000
+
+[cost_cn]
+input = 7
+output = 20
+cache_read = 0.7
