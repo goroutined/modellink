@@ -1,0 +1,18 @@
+# 2026-12-09 收录：Agent Plan 支持模型表新增行「文本生成（进阶）」，上下文窗口 1049K、
+# 最大输出 256K，输入模态「文本、图片」（无视频，与 glm-5.4 行不同），
+# Small / Medium / Large / Max 四档均支持；同页「minimax-m4…支持 1M 级上下文窗口」。
+# 该行无思考标注（对照 glm-5.4 条目），reasoning 等按先例 omit；限时优惠按政策不入库。
+# 换算沿用本目录惯例：context 按字面十进制（1049K → 1_049_000，官方对 1,048,576 的约写），
+# output 遇 2 的幂用二进制（256K → 262_144，同 doubao-seed-evolving）。
+# 模态显式收敛为 text+image：canonical 含 video，火山该行未列视频。
+base_model = "minimax/minimax-m4"
+base_model_omit = ["reasoning", "temperature", "tool_call", "structured_output"]
+doc = "https://www.volcengine.com/docs/82379/2366394?lang=zh"
+
+[limit]
+context = 1_049_000
+output = 262_144
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]
