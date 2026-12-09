@@ -1,0 +1,23 @@
+# 2026-12-09 收录（用户当日决策改收录：可作 agent 模型用于评测；推翻 12-05「过滤不收录」）。
+# 服务 34637，2026-12-04 上架；operations 计费 prompt_cache_tokens 四价（specified 口径
+# 0.4/2.4/0.02/0.4），time_of_use enabled=false（无闲时窗口）；params 含 temperature /
+# top_p / top_k / tools，无 enable_thinking、无 response_format → reasoning / structured_output
+# 按 Gitee 惯例 omit，tool_call 继承（params 含 tools）。
+# 长度：上下文取 remark「原生 1M token 上下文」落 1_000_000（与 canonical、PPIO 同口径）；
+# 标签 1220「64K」的 slug 为 max_tokens_64k，按全站用法表示最大输出（同款标签在 step-5 上
+# 对应其 64K 输出、上下文另由 context_size_1M 标），落 64_000（Gitee 目录十进制口径）。
+# 标签说明文字「上下文长度」系 Gitee 标签库通用说明，不可据此当作上下文标签。
+base_model = "alibaba/qwen4-35b-a3b"
+base_model_omit = ["reasoning", "structured_output", "limit.input"]
+doc = "https://moark.com/serverless-api?service=34637"
+temperature = true
+
+[limit]
+context = 1_000_000
+output = 64_000
+
+[cost_cn]
+input = 0.4
+output = 2.4
+cache_read = 0.02
+cache_write = 0.4

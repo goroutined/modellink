@@ -1,0 +1,31 @@
+# 2026-12-09 收录（用户当日决策：可作 agent 模型用于评测，改规则收录，推翻 12-05「过滤不收录」）。
+# Hugging Face / ModelScope 均为 Qwen/Qwen4-35B-A3B，Apache-2.0，HF 仓库 2026-12-03 创建。
+# HF 模型卡逐字：「Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding
+# and 2B MTP」「Type: Causal Language Model with Vision Encoder」「enabling a native
+# 1,000,000-token context window」；默认思考模式 reasoning_effort="high"，可取 low / off。
+# limit.context 取「native 1,000,000-token context window」（同系 qwen4-max / qwen3.8 口径）；
+# 型号规格表另写「Context Length: 1,048,576 natively」，为 1M 的二进制写法。
+# 原厂未公布最大输出硬上限（仅推荐思维链 262,144 / 最终回答 131,072），不写 limit.output。
+name = "Qwen4 35B A3B"
+description = "通义千问 Qwen4 系列首款开源原生多模态 MoE 模型，主模型 35B 总参数、单步激活 3B（另含 20B n-gram 嵌入与 2B MTP），支持文本、图像、视频输入与 1M 上下文，提供思考与非思考双模式。"
+family = "qwen"
+release_date = "2026-12-03"
+last_updated = "2026-12-09"
+attachment = true
+reasoning = true
+temperature = true
+tool_call = true
+structured_output = true
+open_weights = true
+license = "Apache-2.0"
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = ["text", "image", "video"]
+output = ["text"]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/Qwen/Qwen4-35B-A3B"

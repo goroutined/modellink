@@ -1,0 +1,20 @@
+# 2026-12-09 收录（用户当日决策改收录，推翻 12-05「过滤不收录」）。
+# PPIO 目录（ai-computing/llm-api）flight data 逐字：context_size 1000000、
+# max_output_tokens 128000、输入模态 text/image/video、三协议、function-calling /
+# structured-outputs / reasoning；价格 0.4/2.4/缓存命中 0.003/缓存创建 0.5，
+# origin 同值、isDiscount=false、无阶梯无时段。
+# 目录标签误标「> 100B」（实为 35B），标签不入库。
+base_model = "alibaba/qwen4-35b-a3b"
+base_model_omit = ["temperature", "interleaved"]
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://ppio.com/model/qwen/qwen4-35b-a3b"
+
+[limit]
+context = 1_000_000
+output = 128_000
+
+[cost_cn]
+input = 0.4
+output = 2.4
+cache_read = 0.003
+cache_write = 0.5
