@@ -1,5 +1,8 @@
 base_model = "deepseek/deepseek-v4.1-flash"
-base_model_omit = ["reasoning", "tool_call", "structured_output"]
+# 2026-12-09 恢复 reasoning 继承：百度「深度思考」表列有本调用 ID
+#「DeepSeek-V4.1 DeepSeek-V4.1-flash deepseek-v4.1-flash 1M 1M [1,393216] 32k」。
+# attachment=false 与模态 text 维持原状，图片输入的百度侧证据不在本次范围。
+base_model_omit = ["tool_call", "structured_output"]
 attachment = false
 doc = "https://cloud.baidu.com/doc/qianfan/s/rmh4stp0j"
 

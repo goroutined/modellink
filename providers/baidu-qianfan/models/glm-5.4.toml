@@ -1,0 +1,20 @@
+# 2026-12-09 收录：模型列表（12-08 更新）「深度思考 → GLM系列」新增
+#「GLM-5.4 GLM-5.4 glm-5.4 1M 1M 128k RPM = 60 TPM = 1000000」；
+# 价格页（12-08 更新）「输入 0.008 / 命中缓存 0.002 / 输出 0.028 元每千 tokens」，无忙闲时段。
+# 与同目录 glm-5.3 条目同构：该行在「深度思考」表 → reasoning 继承 canonical（不 omit）；
+# temperature / tool_call / structured_output 百度侧无文档证据，按目录惯例 omit；
+# 模态继承 canonical；128k 按同目录 glm-5.3 口径记 131_072。
+base_model = "zhipu/glm-5.4"
+base_model_omit = ["temperature", "tool_call", "structured_output"]
+endpoints = ["openai", "anthropic"]
+doc = "https://cloud.baidu.com/doc/qianfan/s/rmh4stp0j"
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 131_072
+
+[cost_cn]
+input = 8
+output = 28
+cache_read = 2
