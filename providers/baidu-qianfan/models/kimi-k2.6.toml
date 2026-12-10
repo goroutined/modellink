@@ -1,4 +1,8 @@
 base_model = "moonshot/kimi-k2.6"
+# 2026-12-10 百度模型列表「其他」表版本名写作「Kimi-K2.6（即将下线）」，价格页同一型号
+# 版本名同写「Kimi-K2.6（即将下线）」，两处均未给下线日期。按 2026-11-05 用户政策加展示名
+# 后缀，行真正消失后再删除条目。
+name = "Kimi K2.6（即将下线）"
 base_model_omit = ["temperature", "tool_call", "structured_output"]
 endpoints = ["openai", "anthropic"]
 doc = "https://cloud.baidu.com/doc/qianfan/s/rmh4stp0j"
