@@ -1,4 +1,9 @@
 base_model = "moonshot/kimi-k3"
+# 2026-12-10 官方模型总览公告：「K3 与 K3 256K（ k3 、 k3-256k ）将于 2026-12-18 20:00
+#（UTC+8）从 Kimi Code Plan 中下线，请提前将会话或配置切换至 K3.1 Pro（ k3.1-pro ）
+# 或其他可用模型」；规格表表头标「k3 (retiring 2026-12-18)」。按 2026-11-05 用户政策
+# 加展示名后缀，行真正消失后再删条目。
+name = "Kimi K3（即将下线）"
 endpoints = ["openai", "anthropic"]
 doc = "https://www.kimi.com/code/docs/kimi-code/models.html"
 
