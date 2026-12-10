@@ -2,8 +2,10 @@
 # 均逐字列出 openPangu-2.1-Pro（西南-贵阳一）；思考开关表同行 2.0 系列
 # 「chat_template_kwargs.thinking」可开关；工具调用表支持 none/auto/指定函数；
 # temperature 官方注明默认 1.0；思维链经 reasoning_content 返回（max_completion_tokens 说明）。
-# 规格行：512K/500K/384K（思维链 256K）、TPM 2,000,000 RPM 100；
+# 规格行：512K/500K/128K（思维链 64K）、TPM 2,000,000 RPM 100；
 # 价格行「否 | - | - | 0.016 | 0.8 | 3.2」，表头为 输入(缓存命中)/输入/输出 元每百万。
+# 2026-12-10 官方下调最大输出：模型列表该行由「384K / 思维链 256K」改为
+#「128 K / 思维链 64 K」（同表 2.0 系列此前已是 128K/64K），limit.output 393_216 → 131_072。
 base_model = "huawei/openpangu-2.1-pro"
 endpoints = ["openai", "anthropic"]
 doc = "https://support.huaweicloud.com/model-list-maas/model_list_0001.html"
@@ -24,7 +26,7 @@ field = "reasoning_content"
 [limit]
 context = 524_288
 input = 512_000
-output = 393_216
+output = 131_072
 
 [cost_cn]
 input = 0.8
