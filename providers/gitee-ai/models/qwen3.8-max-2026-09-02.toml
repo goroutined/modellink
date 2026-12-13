@@ -1,3 +1,5 @@
+# tags 标「多模态」但未列出具体模态，参数也没有模态字段：按用户 2026-12-13 决策，
+# 输入模态继承基础模型（text/image/video），不再收敛为 text+image，长期观察。
 base_model = "alibaba/qwen3.8-max-0902"
 base_model_omit = ["reasoning", "temperature", "tool_call", "structured_output", "limit.input"]
 doc = "https://moark.com/serverless-api?service=25952"
@@ -5,10 +7,6 @@ doc = "https://moark.com/serverless-api?service=25952"
 [limit]
 context = 1_000_000
 output = 128_000
-
-[modalities]
-input = ["text", "image"]
-output = ["text"]
 
 [cost_cn]
 input = 12

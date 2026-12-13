@@ -1,11 +1,9 @@
 # 缓存价（读 0.84 / 写 4.2）来自 operations billing_policy，与 kimi 系列入库数据源一致。
+# tags 标「多模态」、remark 写「原生多模态」，但未列出具体模态，参数也没有模态字段：
+# 按用户 2026-12-13 决策，输入模态继承基础模型（text/image/video），长期观察。
 base_model = "minimax/minimax-m3"
 base_model_omit = ["structured_output"]
 doc = "https://moark.com/serverless-api?service=12943"
-
-[modalities]
-input = ["text", "image"]
-output = ["text"]
 
 [cost_cn]
 input = 4.2

@@ -1,0 +1,22 @@
+# 2026-12-11 上架（服务 35291，清单 total 244）。operations 计费 prompt_cache_tokens
+# 四价（specified 口径 5/20/0.3/5，与 MiniMax 官方按量价输入/输出/缓存读取一致，
+# time_of_use.enabled=false 无闲时窗口）；tags 大语言模型/Function Calling/多模态/1M，
+# 无最大输出与输入上限标签 → limit.input、limit.output omit，context 取 1M 十进制。
+# params 仅列出 stream（连 max_tokens 都未列，属平台参数记录不全）：tags 明确标注
+# Function Calling，tool_call 继承基模；无 response_format 参数与标签，
+# structured_output 按 Gitee 无证据惯例 omit。
+# 模态：remark 逐字「2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文的
+# 原生多模态模型」，tags 标「多模态」但未列出具体模态；按用户 2026-12-10 决策
+#（服务商未标注不等于没有）继承 canonical 的 text/image/video，长期观察。
+base_model = "minimax/minimax-m4"
+base_model_omit = ["structured_output", "limit.input", "limit.output"]
+doc = "https://moark.com/serverless-api?service=35291"
+
+[limit]
+context = 1_000_000
+
+[cost_cn]
+input = 5
+output = 20
+cache_read = 0.3
+cache_write = 5
