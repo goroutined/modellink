@@ -10,8 +10,9 @@ type = "toggle"
 [interleaved]
 field = "reasoning_content"
 
+# 2026-12-13：价格页已无「缓存存储永久免费」说明，无法证明缓存写入价为 0，
+# 按用户决策删除 cache_write 字段；其余价格未变。
 [cost_cn]
 input = 0
 output = 0
 cache_read = 0
-cache_write = 0
