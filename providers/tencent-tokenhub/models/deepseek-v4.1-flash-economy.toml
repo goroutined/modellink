@@ -1,0 +1,51 @@
+# 2026-12-13 收录：130051 语言模型表新增「DeepSeek V4.1 Flash 经济版」行（深度思考/
+# 结构化输出/Function Calling/Cache 缓存/图片理解，1M/1M/384k），型号与长度同
+# deepseek-v4.1-flash-1017，base_model 复用其 canonical；130055 峰谷价
+#（闲时 0.8/3.2/0.016，高峰 1.6/6.4/0.032，为 1017 的 8 折），窗口同 DeepSeek 峰谷规则。
+# 130079 协议矩阵尚未列出该型号，endpoints 先只写 openai，矩阵补列后再补。
+base_model = "deepseek/deepseek-v4.1-flash-1017"
+base_model_omit = ["temperature", "reasoning_options", "interleaved"]
+name = "DeepSeek V4.1 Flash 经济版"
+endpoints = ["openai"]
+doc = "https://cloud.tencent.com/document/product/1823/130051"
+attachment = true
+reasoning = true
+tool_call = true
+structured_output = true
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 393_216
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]
+
+[cost_cn]
+label = "闲时"
+input = 0.8
+output = 3.2
+cache_read = 0.016
+
+[[cost_cn.tiers]]
+label = "高峰时段"
+input = 1.6
+output = 6.4
+cache_read = 0.032
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.time]
+timezone = "Asia/Shanghai"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "09:00"
+end = "12:00"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "14:00"
+end = "18:00"
