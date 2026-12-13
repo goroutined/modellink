@@ -9,7 +9,8 @@ temperature = true
 tool_call = true
 structured_output = true
 open_weights = true
-license = "Apache-2.0"
+# 许可证以 Hugging Face 模型卡为准：license: other、license_name: qwen3.8-max（自有许可，
+# 非 Apache-2.0）。仓库 license 字段只收通行 SPDX 标识，自有许可按先例省略该字段。
 
 [limit]
 context = 1_000_000
