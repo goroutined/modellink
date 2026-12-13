@@ -9,7 +9,8 @@ doc = "https://support.huaweicloud.com/Token-plan-maas/tokenplan-maas-0001.html"
 models = "https://support.huaweicloud.com/Token-plan-maas/tokenplan-maas-0001.html"
 pricing = "https://support.huaweicloud.com/price-maas/price-maas-0035.html"
 api_key = "https://support.huaweicloud.com/console-functions-maas/maas_0001.html"
-console = "https://console.huaweicloud.com/modelarts/?#/model-studio/resourcePlanManagement"
+# 2026-12-13：套餐概览页正文的「Token Plan个人版套餐」链接现指向 /maas/ 路径，按官方现行地址更新。
+console = "https://console.huaweicloud.com/maas/?#/model-studio/resourcePlanManagement"
 
 [[endpoints]]
 id = "openai"
