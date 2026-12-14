@@ -1,0 +1,19 @@
+# 2026-12-14 收录：130051 新增 MiniMax-M4-Highspeed 行（深度思考/Function Calling/Cache 缓存/
+# 多模态理解，1M/1M/256k），130079 三协议全支持，130055 按量价 10/40/0.6 无峰谷、无缓存写入。
+# 型号是 MiniMax-M4 的高速版，能力字段同 minimax-m4 条目；TokenHub 没有该型号的专属调用指南，
+# 不落 reasoning_options（不从 MiniMax 官方文档推导）。
+base_model = "minimax/minimax-m4"
+base_model_omit = ["temperature", "interleaved"]
+name = "MiniMax-M4-Highspeed"
+endpoints = ["openai", "responses", "anthropic"]
+doc = "https://cloud.tencent.com/document/product/1823/130051"
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 262_144
+
+[cost_cn]
+input = 10
+output = 40
+cache_read = 0.6

@@ -1,0 +1,42 @@
+# 2026-12-14 收录：官方模型调用页支持模型表新增 MiniMax-M4-Highspeed（上下文 1,000,000），
+# 逐字「MiniMax-M4 高速版，同等效果，输出速度约 2~3 倍，仅对按量付费开放」；
+# 按量价格页 10.00/40.00/0.60（元每百万 tokens）。
+# 官方 Anthropic API 文档与文本生成指南均把 MiniMax-M4-Highspeed 与 MiniMax-M4 并列：
+# thinking 强制开启不可关闭；effort 可取 low/medium/high/xhigh/max，省略默认 max；
+# temperature 固定为 1、传入不生效。模态、工具调用、结构化输出无该型号的单独说明，继承 canonical。
+base_model = "minimax/minimax-m4"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://platform.minimaxi.com/docs/guides/text-generation"
+temperature = false
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["low", "medium", "high", "xhigh", "max"]
+default = "max"
+
+[[reasoning_options]]
+type = "effort"
+field = "output_config.effort"
+endpoints = ["anthropic"]
+values = ["low", "medium", "high", "xhigh", "max"]
+default = "max"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning.effort"
+endpoints = ["responses"]
+values = ["low", "medium", "high", "xhigh", "max"]
+default = "max"
+
+[interleaved]
+field = "reasoning_content"
+
+[provider.body]
+reasoning_split = true
+
+[cost_cn]
+input = 10
+output = 40
+cache_read = 0.6
