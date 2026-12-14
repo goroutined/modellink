@@ -1,4 +1,5 @@
-# DeepSeek 官方 API 的 deepseek-flash 当前服务版本，能力与 V4.1 Flash 一致。
+# DeepSeek 官方 API 的 deepseek-flash 在 2026-10-17 至 2026-12-13 期间的服务版本，能力与 V4.1 Flash 一致。
+# 2026-12-14 起官方 API 已切换到 deepseek-v4.1-flash-1214；本快照保留给按日期固定版本的服务商条目引用。
 name = "DeepSeek V4.1 Flash 1017"
 description = "DeepSeek V4.1 Flash 的 1017 版本快照，支持文本与图片输入，面向编程、推理与视觉 Agent 任务。"
 family = "deepseek-flash"

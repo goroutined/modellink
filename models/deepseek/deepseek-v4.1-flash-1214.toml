@@ -1,0 +1,22 @@
+# 2026-12-14 更新的版本快照：官方更新日志逐字「现已迭代至最新版本 DeepSeek-V4.1-Flash-1214，
+# 官方网页端、APP 与 API 模型已同步变更为新模型。API 调用方式与价格保持不变」。
+# 官方定价页的规格未变（上下文 1M、输出长度最大 384K、图像理解支持），与 1017 快照同值。
+name = "DeepSeek V4.1 Flash 1214"
+description = "DeepSeek V4.1 Flash 的 1214 版本快照，由英伟达与昇腾 950DT GPU 联合训练，重点强化智能体能力、长程复杂任务执行与自动操作电脑（Computer Use）能力，并借助并行工具调用缩短任务耗时；支持文本与图片输入。"
+family = "deepseek-flash"
+series = "deepseek-v4.1-flash"
+release_date = "2026-12-14"
+last_updated = "2026-12-14"
+attachment = true
+reasoning = true
+tool_call = true
+structured_output = true
+open_weights = false
+
+[limit]
+context = 1_000_000
+output = 393_216
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]
