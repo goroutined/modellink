@@ -1,0 +1,80 @@
+# 2026-12-15 收录：MiniMax 按量渠道新增三方模型，调用名 DeepSeek-Flash。
+# 官方文本生成指南三方模型表逐字「DeepSeek-Flash | 1,000,000 | DeepSeek V4.1 Flash（1214）三方模型，
+# 支持 1M 上下文与图文输入、可开关思考」；定价页「当前模型版本：DeepSeek-V4.1-Flash-1214」。
+# 价格（定价页）：高峰 2.00/8.00/0.04，空闲 1.00/4.00/0.02；「沿用 DeepSeek 官方峰谷时段规则：
+# 北京时间工作日 09:00–12:00、14:00–18:00 为高峰，其余时段及周末、中国法定节假日全天为空闲（半价）」。
+# 模型对比页（text-models-matrix）：接口 Messages / Chat Completions / Responses；输入文本、图片；
+# 上下文 1M、最大 384K；thinking 取 enabled / adaptive / disabled，默认开启；
+# effort 取 low 至 max，默认 high，none 为关闭思考；temperature 关思考时 [0, 2] 默认 1，开思考时固定 1。
+# effort 的具体取值依据 Anthropic API 文档「low、medium、high、xhigh、max，DeepSeek-Flash 另支持 none」。
+# 思考内容在 OpenAI 兼容协议下经 reasoning_content 字段返回（平台级说明）。
+base_model = "deepseek/deepseek-v4.1-flash-1214"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://platform.minimaxi.com/docs/guides/text-generation"
+temperature = true
+
+[[reasoning_options]]
+type = "toggle"
+field = "thinking.type"
+endpoints = ["openai", "anthropic"]
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["none", "low", "medium", "high", "xhigh", "max"]
+default = "high"
+
+[[reasoning_options]]
+type = "effort"
+field = "output_config.effort"
+endpoints = ["anthropic"]
+values = ["none", "low", "medium", "high", "xhigh", "max"]
+default = "high"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning.effort"
+endpoints = ["responses"]
+values = ["none", "low", "medium", "high", "xhigh", "max"]
+default = "high"
+
+[interleaved]
+field = "reasoning_content"
+
+[provider.body]
+reasoning_split = true
+
+[limit]
+context = 1_000_000
+output = 384_000
+
+[cost_cn]
+label = "空闲"
+input = 1
+output = 4
+cache_read = 0.02
+
+[[cost_cn.tiers]]
+label = "高峰"
+input = 2
+output = 8
+cache_read = 0.04
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.time]
+timezone = "Asia/Shanghai"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "09:00"
+end = "12:00"
+holiday = "exclude_cn_statutory"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "14:00"
+end = "18:00"
+holiday = "exclude_cn_statutory"

@@ -1,0 +1,11 @@
+# 2026-12-15 收录：M Plan 概览页可用模型表「语言模型：M4、M3.1 Flash、DeepSeek V4.1 Flash」，
+# 四档均列出；「Go、Explore 和 Build 中，M4、DeepSeek V4.1 Flash、图片和视频模型仅消耗周额度」。
+# 调用名说明：M Plan 文档本身仍未写出该型号的模型 ID，只写展示名「DeepSeek V4.1 Flash」；
+# 用户 2026-12-15 决定按同平台按量文档写明的三方模型调用名 DeepSeek-Flash 收录，待 M Plan 文档公布后复核。
+# 版本：按量定价页写明 DeepSeek-Flash「当前模型版本：DeepSeek-V4.1-Flash-1214」，M Plan 侧无单独版本说明。
+# 端点取 M Plan「其他工具」页给出的 OpenAI 兼容与 Anthropic 兼容两个 Base URL；
+# 思考开关与思考深度参数没有 M Plan 侧说明，不写 reasoning_options，不从按量渠道推导。
+base_model = "deepseek/deepseek-v4.1-flash-1214"
+description = "M Plan 四档（Go/Explore/Build/Scale）均可用的第三方模型 DeepSeek V4.1 Flash；Go、Explore、Build 档仅消耗周额度。"
+endpoints = ["openai", "anthropic"]
+doc = "https://platform.minimaxi.com/docs/m-plan/intro"
