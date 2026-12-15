@@ -1,0 +1,19 @@
+# 2026-12-15 收录：官方文档模型总览新增 sensenova-6.9-flash（同时移除 sensenova-6.8-flash）。
+# 官方 6.9-flash 章节只给出 Chat Completions 接口；Anthropic 兼容章节的示例均用其他型号，
+# 无 6.9-flash 的直接证据，暂不启用。文档未给出该型号的单价，不写 cost。
+# 请求参数：thinking.type 默认 enabled、可选 disabled；reasoning_effort 可选 low/high/max，默认 high。
+base_model = "sensetime/sensenova-6.9-flash"
+endpoints = ["openai"]
+doc = "https://platform.sensenova.cn/docs#model-sensenova-69-flash"
+
+[[reasoning_options]]
+type = "toggle"
+field = "thinking.type"
+endpoints = ["openai"]
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["low", "high", "max"]
+default = "high"

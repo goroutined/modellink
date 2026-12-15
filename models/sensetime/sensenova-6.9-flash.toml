@@ -1,0 +1,29 @@
+# 2026-12-15 首次见于官方文档收录；官方未公布精确发布日期，release_date 取观察日期。
+# 官方 6.9-flash 章节：上下文 1M；max_tokens 默认 65536、最大 393216；图文混合输入；
+# thinking.type 默认 enabled、可选 disabled；reasoning_effort 可选 low/high/max，默认 high；
+# response_format 与 tools 均在请求参数中。响应示例的思考内容经 reasoning 字段返回，
+# 现有 interleaved.field 枚举不含该值，故暂省略 interleaved。
+name = "SenseNova 6.9 Flash"
+description = "日日新推出的新一代高性能多模态智能体模型，面向 3D、动态影像等视觉创作与实际业务应用，具备更强的复杂任务规划、长链路自主执行与视觉理解能力。"
+family = "sensenova"
+release_date = "2026-12-15"
+last_updated = "2026-12-15"
+attachment = true
+reasoning = true
+temperature = true
+tool_call = true
+structured_output = true
+open_weights = false
+
+[limit]
+context = 1_000_000
+output = 393_216
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]
+
+[[links]]
+label = "SenseNova API 文档"
+url = "https://platform.sensenova.cn/docs#model-sensenova-69-flash"
+type = "docs"
