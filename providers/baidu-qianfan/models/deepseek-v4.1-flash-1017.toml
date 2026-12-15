@@ -1,10 +1,10 @@
 base_model = "deepseek/deepseek-v4.1-flash-1017"
 # 2026-12-09 恢复 reasoning 继承：百度「深度思考」表列有本调用 ID
 #「DeepSeek-V4.1 DeepSeek-V4.1-flash-1017 deepseek-v4.1-flash-1017 1M 1M [1,393216] 32k」
-#（10-18 收录时尚未列入，属百度后续补列）。attachment=false 与模态 text 维持原状，
-# 图片输入的百度侧证据不在本次范围。
+#（10-18 收录时尚未列入，属百度后续补列）。
+# 2026-12-15 补图片输入：百度模型列表「视觉理解」表精确列有本调用 ID
+#「DeepSeek-V4.1-flash-1017 deepseek-v4.1-flash-1017 1M 1M [1，393216]」，attachment 与模态改为继承基础模型。
 base_model_omit = ["tool_call", "structured_output"]
-attachment = false
 doc = "https://cloud.baidu.com/doc/qianfan/s/rmh4stp0j"
 
 [limit]
@@ -13,7 +13,7 @@ input = 1_000_000
 output = 393_216
 
 [modalities]
-input = ["text"]
+input = ["text", "image"]
 output = ["text"]
 
 [cost_cn]
