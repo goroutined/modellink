@@ -1,0 +1,9 @@
+# 2026-12-15 收录：套餐总览页可用模型表新增「deepseek-v4.1-flash-1214 推理模型、视觉理解、文本生成」。
+# 订阅制，不写单价；限时夜间折扣按政策不入库。
+base_model = "deepseek/deepseek-v4.1-flash-1214"
+endpoints = ["openai"]
+doc = "https://help.aliyun.com/zh/model-studio/deepseek-v4-1-flash"
+structured_output = true
+
+[limit]
+output = 393_216

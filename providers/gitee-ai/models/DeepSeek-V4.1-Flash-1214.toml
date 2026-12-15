@@ -1,0 +1,43 @@
+# 2026-12-15 上架（服务 35636）。operations 计费 prompt_cache_tokens 四价，
+# time_of_use.enabled=true、闲时窗口 22:00-08:00（未区分星期即全周生效，跨午夜拆两段）：
+# 标准时段 2/8/0.04/2，闲时 1/4/0.02/1。tags 大语言模型/多模态/1M/缓存支持/384K，
+# 无输入上限标签 → limit.input omit；384K 是最大输出标签（slug context_size_output_384K），
+# 按 Gitee 目录十进制口径落 384_000。params 含 temperature/top_p/tools/image_url，
+# tool_call 继承基础模型；无 response_format 参数，structured_output 按 Gitee 无证据惯例 omit。
+# tags 标「多模态」但未列出具体模态，按用户 2026-12-13 决策继承基础模型的 text+image。
+base_model = "deepseek/deepseek-v4.1-flash-1214"
+base_model_omit = ["structured_output", "limit.input"]
+doc = "https://moark.com/serverless-api?service=35636"
+
+[limit]
+context = 1_000_000
+output = 384_000
+
+[cost_cn]
+input = 2
+output = 8
+cache_read = 0.04
+cache_write = 2
+
+[[cost_cn.tiers]]
+label = "闲时"
+input = 1
+output = 4
+cache_read = 0.02
+cache_write = 1
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.time]
+timezone = "Asia/Shanghai"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+start = "22:00"
+end = "24:00"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+start = "00:00"
+end = "08:00"

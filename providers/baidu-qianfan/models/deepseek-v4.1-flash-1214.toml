@@ -1,0 +1,82 @@
+# 2026-12-15 收录：百度模型列表在「文本生成」「视觉理解」「深度思考」三个表均列有本调用 ID
+#「DeepSeek-V4.1-flash-1214 deepseek-v4.1-flash-1214 1M 1M [1，393216]」→ 思考能力与图片输入均继承基础模型。
+# tool_call / structured_output 无百度侧证据，按惯例 omit。
+base_model = "deepseek/deepseek-v4.1-flash-1214"
+base_model_omit = ["tool_call", "structured_output"]
+doc = "https://cloud.baidu.com/doc/qianfan/s/rmh4stp0j"
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 393_216
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]
+
+# 价格页该行的时段措辞（逐字）：输入「高峰时段：8:00-22:00」；命中缓存与输出「高峰时段：工作日9:00-12:00、
+# 14:00-18:00」；空闲「高峰时段外其他时段，含法定节假日」。输入与缓存/输出的高峰窗口不同，
+# 按页面明文拆成两个互不重叠的高峰档：
+#   输入高峰（工作日 08-09、12-14、18-22）：输入 2，缓存与输出仍为空闲价；
+#   高峰（工作日 09-12、14-18）：2 / 8 / 0.04。
+# 高峰仅限工作日且不含法定节假日，故窗口标注 holiday = "exclude_cn_statutory"。
+# 注意：同页 1017 行三项均写 8:00-22:00，与本行不同，本行不沿用 1017 的窗口。
+[cost_cn]
+label = "空闲"
+input = 1
+output = 4
+cache_read = 0.02
+
+[[cost_cn.tiers]]
+label = "输入高峰"
+input = 2
+output = 4
+cache_read = 0.02
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.time]
+timezone = "Asia/Shanghai"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "08:00"
+end = "09:00"
+holiday = "exclude_cn_statutory"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "12:00"
+end = "14:00"
+holiday = "exclude_cn_statutory"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "18:00"
+end = "22:00"
+holiday = "exclude_cn_statutory"
+
+[[cost_cn.tiers]]
+label = "高峰"
+input = 2
+output = 8
+cache_read = 0.04
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.time]
+timezone = "Asia/Shanghai"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "09:00"
+end = "12:00"
+holiday = "exclude_cn_statutory"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "14:00"
+end = "18:00"
+holiday = "exclude_cn_statutory"

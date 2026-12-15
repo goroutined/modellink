@@ -1,0 +1,43 @@
+# 2026-12-15 收录：PPIO 官网目录精确记录（status=1、features、endpoints、长度及人民币 pricing）。
+# 目录 time_window_pricing（Asia/Shanghai）：高峰为工作日 09:00-12:00、14:00-18:00，
+# 2/8/0.04；其余时段（含周末）为闲时 1/4/0.02。缓存创建价为 0，不写 cache_write。
+base_model = "deepseek/deepseek-v4.1-flash-1214"
+base_model_omit = ["temperature", "limit.input", "reasoning_options", "interleaved"]
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://ppio.com/model/deepseek/deepseek-v4.1-flash-1214"
+
+[limit]
+context = 1_048_576
+output = 393_216
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]
+
+[cost_cn]
+label = "闲时"
+input = 1
+output = 4
+cache_read = 0.02
+
+[[cost_cn.tiers]]
+label = "高峰时段"
+input = 2
+output = 8
+cache_read = 0.04
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.time]
+timezone = "Asia/Shanghai"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "09:00"
+end = "12:00"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "14:00"
+end = "18:00"
