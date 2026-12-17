@@ -1,0 +1,32 @@
+# 2026-12-18 收录：讯飞星辰 MaaS 模型清单接口新增 Spark-X2.6（serviceId 与 pretrainedModel 均为 spark-x2.6）。
+# 调用地址与三种协议入口取自该行的 urls 字段：OpenAI 兼容 https://maas-api.cn-huabei-1.xf-yun.com/v2、
+# Anthropic 兼容 https://maas-api.cn-huabei-1.xf-yun.com/anthropic、
+# Responses https://maas-api.cn-huabei-1.xf-yun.com/v1/responses。
+# 价格（inferencePrice，元每百万 tokens）：刊例价 输入 1.5 / 输出 6 / 缓存命中 0.14；
+# 限时 6 折 0.9 / 3.6 / 0.08，官方角标「限时优惠截止：北京时间2026-12-31 10:00:00」。
+# 按「有截止日的限时折扣」写法：顶层为刊例价，折扣价写成带截止日的档位。日期只到「日」，
+# 截止时刻是 12-31 10:00，取 to = 2026-12-31（不含）：12-31 当天起按刊例价估价，估价不会低于实际费用。
+# 折扣开始日期官方未给出，档位不写 from；折扣结束后清理该档位。
+# 思考开关、最大输出、温度等参数没有公开文档，不写 reasoning_options 等字段。
+base_model = "iflytek/spark-x2.6"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://maas.xfyun.cn/"
+
+[cost_cn]
+label = "刊例价"
+input = 1.5
+output = 6
+cache_read = 0.14
+
+[[cost_cn.tiers]]
+label = "限时6折"
+input = 0.9
+output = 3.6
+cache_read = 0.08
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.date]
+timezone = "Asia/Shanghai"
+to = "2026-12-31"

@@ -1,0 +1,26 @@
+# 2026-12-18 收录。规格与描述取自讯飞星辰 MaaS 模型清单接口（list-v2）中 name 为 Spark-X2.6 的一行：
+#「Spark-X2.6基于国产算力完成训练，采用 293B-A30B 参数的 MoE 架构，上下文长度拓展至 1M，代码与
+# 智能体能力达业界一流水平，同时提供专业安全防护并支持按任务场景自定义安全策略。」；
+# 输入模态 文本、输出模态 文本。release_date 取该行的创建时间 2026-10-16。
+# 输入只有文本，attachment 取 false。open_weights 取 false：Hugging Face 上只有 Spark-X2.6-4B 与
+# Spark-X2.6-1.7B 两个小尺寸版本有公开权重，293B 的旗舰版本未查到公开权重。
+# 思考、工具调用、结构化输出、温度、最大输出在公开数据中均未说明，暂不声明。
+name = "Spark X2.6"
+description = "科大讯飞基于国产算力训练的 293B 参数 MoE 模型（每步激活约 30B），支持 1M 上下文，侧重代码与智能体能力，并提供可按任务场景自定义的安全策略。"
+family = "spark-x2"
+release_date = "2026-10-16"
+last_updated = "2026-12-18"
+attachment = false
+open_weights = false
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[[links]]
+label = "讯飞星辰 MaaS 模型广场"
+url = "https://maas.xfyun.cn/"
+type = "docs"

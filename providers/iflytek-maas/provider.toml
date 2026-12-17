@@ -1,0 +1,34 @@
+# 讯飞星辰 MaaS 平台（maas.xfyun.cn）的按 token 计费 API，不是订阅套餐。
+# 2026-12-18：原服务商 iflytek-spark-x2-flash 只有已从官方模型清单移除的 Spark X2 Flash，随条目一并删除，
+# 改用按平台命名的通用 id，展示名对应平台而不是某一个型号。
+# 调用地址与三种协议入口取自官方模型清单接口
+#（maas.xfyun.cn/api/v1/gpt-finetune/model/base/list-v2）中各型号的 urls 字段。
+# 鉴权方式没有公开文档，这里按 Bearer API Key 声明，待模型广场详情页或协议文档公布后复核。
+name = "讯飞星辰 MaaS"
+env = ["IFLYTEK_MAAS_API_KEY"]
+npm = "@ai-sdk/openai-compatible"
+protocol = "openai-compatible"
+api = "https://maas-api.cn-huabei-1.xf-yun.com/v2"
+doc = "https://maas.xfyun.cn/"
+
+[links]
+models = "https://maas.xfyun.cn/"
+api_key = "https://console.xfyun.cn/services/bmAgent"
+console = "https://console.xfyun.cn/services/bmAgent"
+
+[[endpoints]]
+id = "openai"
+protocol = "openai-compatible"
+api = "https://maas-api.cn-huabei-1.xf-yun.com/v2"
+default = true
+
+[[endpoints]]
+id = "anthropic"
+protocol = "anthropic-compatible"
+api = "https://maas-api.cn-huabei-1.xf-yun.com/anthropic"
+
+# 官方地址为 https://maas-api.cn-huabei-1.xf-yun.com/v1/responses，SDK 自行拼接 /responses。
+[[endpoints]]
+id = "responses"
+protocol = "openai-responses"
+api = "https://maas-api.cn-huabei-1.xf-yun.com/v1"
