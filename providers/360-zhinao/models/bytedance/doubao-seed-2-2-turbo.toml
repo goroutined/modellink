@@ -1,0 +1,21 @@
+# 2026-12-17 收录：360 模型目录新增（发布时间 2026/12/16）。详情页：输入 ¥3、输出 ¥15、缓存读取 ¥0.15（每百万 tokens），
+# 上下文窗口 1,024,000、最大输出长度 256,000；结构化数据输入模态 text/image/audio/video（无 pdf）；
+# 供应商层推理为可切换。tool_call / structured_output / limit.input 无 360 侧证据，按同系豆包条目惯例 omit；
+# 协议取详情页结构化数据 supportedProtocols：completions、response、messages 三项（原生）。
+base_model = "bytedance/doubao-seed-2.2-turbo"
+base_model_omit = ["tool_call", "structured_output", "limit.input"]
+endpoints = ["openai", "responses", "anthropic"]
+doc = "https://ai.360.com/open/zh/models/bytedance/doubao-seed-2-2-turbo"
+
+[limit]
+context = 1_024_000
+output = 256_000
+
+[cost_cn]
+input = 3
+output = 15
+cache_read = 0.15
+
+[modalities]
+input = ["text", "image", "video", "audio"]
+output = ["text"]

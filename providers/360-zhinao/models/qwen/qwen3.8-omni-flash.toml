@@ -1,0 +1,24 @@
+# 2026-12-17 收录：360 模型目录新增（发布时间 2026/12/15）。详情页：输入 ¥0.8、输出 ¥2.7、缓存读取 ¥0.1（每百万 tokens），
+# 上下文窗口 1,000,000、最大输出长度 256,000；结构化数据输入模态 text/image/video/audio。
+# 无独立 canonical，沿用 Gitee AI 同型号先例复用 alibaba/qwen3.8-flash 并覆盖名称、描述与模态；
+# 推理、工具调用、结构化输出、输入上限无 360 侧证据，按该先例 omit。
+# 协议取详情页结构化数据 supportedProtocols：completions、response 两项（原生），没有 messages。
+base_model = "alibaba/qwen3.8-flash"
+base_model_omit = ["reasoning", "tool_call", "structured_output", "limit.input"]
+name = "Qwen3.8 Omni Flash"
+description = "Qwen 新一代原生全模态模型，支持 1M 长序列，可直接输入文本、图像、音频与视频，基于 Qwen3.8-Flash-Next 架构。"
+endpoints = ["openai", "responses"]
+doc = "https://ai.360.com/open/zh/models/qwen/qwen3.8-omni-flash"
+
+[limit]
+context = 1_000_000
+output = 256_000
+
+[modalities]
+input = ["text", "image", "video", "audio"]
+output = ["text"]
+
+[cost_cn]
+input = 0.8
+output = 2.7
+cache_read = 0.1
