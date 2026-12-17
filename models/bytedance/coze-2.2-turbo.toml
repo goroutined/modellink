@@ -1,0 +1,34 @@
+# 2026-12-15 发布（方舟模型 ID 日期后缀 261215；360 模型目录的发布时间记为 2026/12/16）。
+# family 取 doubao-seed：360 模型目录把该型号归入「豆包seed」模型系列，规格与定价也与同日发布的
+# Doubao Seed 2.2 Turbo 相同；schema 的 family 枚举没有单独的 coze 值。
+# 能力依据方舟模型列表（2026-12-17 版）：深度思考、文本生成、多模态理解、GUI 任务处理、工具调用、结构化输出；
+# 该型号同时列在「视觉理解能力」（图片、视频、文档理解）与「音频理解能力」两节，输入模态含 audio。
+name = "Coze 2.2 Turbo"
+description = "字节跳动 Coze 系列模型，在 Coding 与 Agent 两条主线上同步提升，能力增强的同时 Token 利用效率也进一步提高。"
+family = "doubao-seed"
+release_date = "2026-12-15"
+last_updated = "2026-12-17"
+attachment = true
+reasoning = true
+tool_call = true
+structured_output = true
+open_weights = false
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 262_144
+
+[modalities]
+input = ["text", "image", "video", "pdf", "audio"]
+output = ["text"]
+
+[[links]]
+label = "火山方舟模型列表"
+url = "https://www.volcengine.com/docs/82379/1330310?lang=zh&redirect=1"
+type = "docs"
+
+[[links]]
+label = "火山方舟模型详情"
+url = "https://ark.volcengine.com/region:cn-beijing/model/detail?name=coze-2-2-turbo"
+type = "model_card"

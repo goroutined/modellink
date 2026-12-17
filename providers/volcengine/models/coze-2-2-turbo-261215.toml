@@ -1,0 +1,46 @@
+# 2026-12-17 收录：方舟模型列表新增行，上下文窗口 1024K、最大输入 1024K、最大输出 256K、最大思维链 256K。
+# 价格页「Coze-2.2-turbo」输入（非音频）3.00、缓存命中（非音频）0.15、输出 15.00（元每百万 tokens）；
+# 音频输入 45.00 与音频缓存命中 2.25 在 schema 中没有对应字段，不写。
+# 模型列表今天改版后不再有「输入模态」列：该型号列在「视觉理解能力」（图片、视频、文档理解）
+# 与「音频理解能力」两节，输入模态据此落 text/image/video/pdf/audio。
+# 深度思考文档：thinking 支持 enabled（默认）/ disabled；effort 默认 high，minimal 关闭思考，
+# medium 映射为 high，xhigh / ultra 映射为 max → 有效档位 low / high / max。
+base_model = "bytedance/coze-2.2-turbo"
+endpoints = ["openai", "responses", "anthropic"]
+doc = "https://ark.volcengine.com/region:cn-beijing/model/detail?name=coze-2-2-turbo"
+
+[[reasoning_options]]
+type = "toggle"
+field = "thinking.type"
+endpoints = ["openai", "responses"]
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["low", "high", "max"]
+default = "high"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning.effort"
+endpoints = ["responses"]
+values = ["low", "high", "max"]
+default = "high"
+
+[interleaved]
+field = "reasoning_content"
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 262_144
+
+[modalities]
+input = ["text", "image", "video", "pdf", "audio"]
+output = ["text"]
+
+[cost_cn]
+input = 3
+output = 15
+cache_read = 0.15
