@@ -243,6 +243,10 @@ function formatTokenRange(range) {
 
 function formatConditionalTier(tier) {
   const parts = [];
+  if (tier.date) {
+    const { from, to } = tier.date;
+    parts.push(from && to ? `${from} 至 ${to}（不含）` : from ? `${from} 起` : `${to} 之前`);
+  }
   if (tier.input) parts.push(`输入 ${formatTokenRange(tier.input)}`);
   if (tier.output) parts.push(`输出 ${formatTokenRange(tier.output)}`);
   if (tier.time) {

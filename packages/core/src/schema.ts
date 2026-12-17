@@ -339,6 +339,75 @@ export const CostTierSelector = z.union([
     ),
 ]);
 
+export type CostTierSelectorValue = z.infer<typeof CostTierSelector>;
+type ConditionalTierValue = Extract<CostTierSelectorValue, { type: "conditional" }>;
+type TokenRangeValue = { gt?: number; gte?: number; lt?: number; lte?: number };
+
+function minuteOfDay(time: string): number {
+  const [hour, minute] = time.split(":").map(Number);
+  return hour! * 60 + minute!;
+}
+
+// 两个 Token 区间没有公共取值时为 true；任一方未定义区间时视为可能重叠。
+function tokenRangesDisjoint(left?: TokenRangeValue, right?: TokenRangeValue): boolean {
+  if (!left || !right) return false;
+  const bounds = (range: TokenRangeValue) => ({
+    low: range.gte ?? range.gt ?? Number.NEGATIVE_INFINITY,
+    lowInclusive: range.gte !== undefined || range.gt === undefined,
+    high: range.lte ?? range.lt ?? Number.POSITIVE_INFINITY,
+    highInclusive: range.lte !== undefined || range.lt === undefined,
+  });
+  const a = bounds(left);
+  const b = bounds(right);
+  const touching =
+    (a.high === b.low && !(a.highInclusive && b.lowInclusive)) ||
+    (a.low === b.high && !(a.lowInclusive && b.highInclusive));
+  return a.high < b.low || a.low > b.high || touching;
+}
+
+// 日期区间为闭开区间 [from, to)；未写的一端视为不限。
+function dateRangesDisjoint(left?: { from?: string; to?: string }, right?: { from?: string; to?: string }): boolean {
+  const a = [left?.from ?? "", left?.to ?? "9999-12-31"];
+  const b = [right?.from ?? "", right?.to ?? "9999-12-31"];
+  return a[1]! <= b[0]! || b[1]! <= a[0]!;
+}
+
+// 两段时间窗口没有任何公共时刻时为 true；任一方未定义时间时视为可能重叠。
+function timeWindowsDisjoint(
+  left?: { windows: { days: string[]; start: string; end: string }[] },
+  right?: { windows: { days: string[]; start: string; end: string }[] },
+): boolean {
+  if (!left || !right) return false;
+  return !left.windows.some((a) =>
+    right.windows.some(
+      (b) =>
+        a.days.some((day) => b.days.includes(day)) &&
+        minuteOfDay(a.start) < minuteOfDay(b.end) &&
+        minuteOfDay(b.start) < minuteOfDay(a.end),
+    ),
+  );
+}
+
+// 返回可能同时匹配同一请求的档位下标对。
+export function findOverlappingCostTiers(
+  tiers: { when: CostTierSelectorValue }[],
+): Array<[number, number]> {
+  const pairs: Array<[number, number]> = [];
+  for (let i = 0; i < tiers.length; i += 1) {
+    for (let j = i + 1; j < tiers.length; j += 1) {
+      const a = tiers[i]!.when as ConditionalTierValue;
+      const b = tiers[j]!.when as ConditionalTierValue;
+      if (a.type !== "conditional" || b.type !== "conditional") continue;
+      if (dateRangesDisjoint(a.date, b.date)) continue;
+      if (tokenRangesDisjoint(a.input, b.input)) continue;
+      if (tokenRangesDisjoint(a.output, b.output)) continue;
+      if (timeWindowsDisjoint(a.time, b.time)) continue;
+      pairs.push([i, j]);
+    }
+  }
+  return pairs;
+}
+
 const CostTier = Cost.extend({
   when: CostTierSelector,
 }).strict();
@@ -685,6 +754,30 @@ function refineModel<
       {
         message: "CNY cost tiers must not have duplicate selectors",
         path: ["cost_cn", "tiers"],
+      },
+    )
+    .refine(
+      (data) => findOverlappingCostTiers(data.cost?.tiers ?? []).length === 0,
+      {
+        message:
+          "Cost tiers must not overlap: two tiers can match the same request; bound the expiring tier with when.date.to",
+        path: ["cost", "tiers"],
+      },
+    )
+    .refine(
+      (data) => findOverlappingCostTiers(data.cost_cn?.tiers ?? []).length === 0,
+      {
+        message:
+          "CNY cost tiers must not overlap: two tiers can match the same request; bound the expiring tier with when.date.to",
+        path: ["cost_cn", "tiers"],
+      },
+    )
+    .refine(
+      (data) => findOverlappingCostTiers(data.cost_points?.tiers ?? []).length === 0,
+      {
+        message:
+          "Point cost tiers must not overlap: two tiers can match the same request; bound the expiring tier with when.date.to",
+        path: ["cost_points", "tiers"],
       },
     );
 }

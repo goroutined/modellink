@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import path from "node:path";
 
 import { generateCatalog } from "../src/generate.js";
-import { CostTierSelector, Provider, ReasoningOption } from "../src/schema.js";
+import { CostTierSelector, Provider, ReasoningOption, findOverlappingCostTiers } from "../src/schema.js";
 
 const root = path.join(import.meta.dirname, "..", "..", "..");
 
@@ -310,3 +310,51 @@ describe("catalog generation", () => {
     }
   });
 });
+
+describe("cost tier overlap", () => {
+  const weekdays = ["monday", "tuesday", "wednesday", "thursday", "friday"] as const;
+  const peak = {
+    type: "conditional" as const,
+    time: { timezone: "Asia/Shanghai", windows: [{ days: [...weekdays], start: "09:00", end: "12:00" }] },
+  };
+
+  test("flags a current tier left open next to a future tier", () => {
+    expect(
+      findOverlappingCostTiers([
+        { when: peak },
+        { when: { type: "conditional", date: { from: "2027-01-01", timezone: "Asia/Shanghai" } } },
+      ]),
+    ).toEqual([[0, 1]]);
+  });
+
+  test("accepts an expiring tier bounded by when.date.to", () => {
+    expect(
+      findOverlappingCostTiers([
+        { when: { ...peak, date: { to: "2027-01-01", timezone: "Asia/Shanghai" } } },
+        {
+          when: {
+            type: "conditional",
+            date: { from: "2027-01-01", timezone: "Asia/Shanghai" },
+            time: peak.time,
+          },
+        },
+      ]),
+    ).toEqual([]);
+  });
+
+  test("accepts adjacent time windows and disjoint token ranges", () => {
+    expect(
+      findOverlappingCostTiers([
+        { when: { ...peak, time: { timezone: "Asia/Shanghai", windows: [{ days: [...weekdays], start: "08:00", end: "09:00" }] } } },
+        { when: peak },
+      ]),
+    ).toEqual([]);
+    expect(
+      findOverlappingCostTiers([
+        { when: { type: "conditional", input: { gte: 1, lte: 32000 } } },
+        { when: { type: "conditional", input: { gt: 32000, lte: 128000 } } },
+      ]),
+    ).toEqual([]);
+  });
+});
+
