@@ -1,0 +1,18 @@
+# 2026-12-17 收录：PPIO 目录新增 xiaomimimo/mimo-v2.6-pro-ultraspeed。
+# 目录 flight data 逐字：context_size 1048576、max_output_tokens 131072、输入模态 text/image/video/audio、
+# 三协议（chat/completions、anthropic、responses）、function-calling / structured-outputs / reasoning、
+# is_tiered_billing=false、time_window_pricing=null；价格 30/60/缓存命中 0.25（缓存创建 0），
+# origin 同值、isDiscount=false。规格与价格同 canonical（小米官方 30 / 60 / 0.25）。
+base_model = "xiaomi/mimo-v2.6-pro-ultraspeed"
+base_model_omit = ["temperature", "interleaved"]
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://ppio.com/model/xiaomimimo/mimo-v2.6-pro-ultraspeed"
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[cost_cn]
+input = 30
+output = 60
+cache_read = 0.25

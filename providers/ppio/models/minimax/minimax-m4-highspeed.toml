@@ -1,0 +1,19 @@
+# 2026-12-17 收录：PPIO 目录新增 minimax/minimax-m4-highspeed。
+# 目录 flight data 逐字：context_size 1000000、max_output_tokens 262144、输入模态 text/image/video、
+# 三协议、function-calling / reasoning / structured-outputs、is_tiered_billing=false、
+# time_window_pricing=null；价格 10/40/缓存命中 0.6（缓存创建 0），origin 同值、isDiscount=false。
+# 与腾讯 TokenHub 同型号条目一致（1M/1M/256k、10/40/0.6）。
+base_model = "minimax/minimax-m4"
+base_model_omit = ["temperature", "interleaved"]
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://ppio.com/model/minimax/minimax-m4-highspeed"
+structured_output = true
+
+[limit]
+context = 1_000_000
+output = 262_144
+
+[cost_cn]
+input = 10
+output = 40
+cache_read = 0.6
