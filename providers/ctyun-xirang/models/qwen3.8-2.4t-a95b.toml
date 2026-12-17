@@ -6,7 +6,8 @@
 # 卡片描述「千问最新旗舰系列的开源版本，2026 年 8 月发布…总参数 2.4 万亿，每步激活约 950 亿…支持 100 万 Token 上下文」，与 canonical 一致。
 # 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-01 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
 base_model = "alibaba/qwen3.8-2.4t-a95b"
-endpoints = ["openai"]
+# 2026-12-17 协议补齐：模型广场详情页未公布该型号的协议，原先按仅 Chat Completions 落库；按用户 2026-12-17 原则，没有明确排除证据时默认支持服务商声明的全部协议，故补上 Anthropic。
+endpoints = ["openai", "anthropic"]
 doc = "https://www.ctyun.cn/products/AIStore"
 
 [cost_cn]

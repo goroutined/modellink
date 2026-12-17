@@ -9,7 +9,8 @@
 # 规格与能力来自模型广场详情页（登录态，2026-12-01 读取）。
 base_model = "deepseek/deepseek-v4.1-flash-1017"
 name = "DeepSeek V4.1 Flash 1017（可信 Token 专区）"
-endpoints = ["trust-zone-openai"]
+# 2026-12-17 协议补齐：模型广场详情页未公布该型号的协议，原先按仅 Chat Completions 落库；按用户 2026-12-17 原则，没有明确排除证据时默认支持服务商声明的全部协议，故补上 Anthropic。
+endpoints = ["trust-zone-openai", "trust-zone-anthropic"]
 doc = "https://www.ctyun.cn/document/11061839/11099422"
 
 [cost_cn]

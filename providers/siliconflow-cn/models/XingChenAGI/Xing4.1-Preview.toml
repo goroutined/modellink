@@ -5,6 +5,8 @@
 #（输入 / 输出 / 缓存，元每百万 tokens）。价格页当前只公布带限时折扣标签的价格，
 # 按用户 2026-12-17 规则入库现价；官方公布原价或调整价格时再更新。
 base_model = "xingchen/xing4.1-preview"
+# 2026-12-17 协议补齐：官方没有该型号的协议说明，按用户 2026-12-17 原则默认支持服务商声明的全部协议；出现明确的不支持或仅支持部分型号的证据时再改。
+endpoints = ["openai", "anthropic"]
 doc = "https://cloud.siliconflow.cn/models?target=XingChenAGI%2FXing4.1-Preview"
 
 [cost_cn]

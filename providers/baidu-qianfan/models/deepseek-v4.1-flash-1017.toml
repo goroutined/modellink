@@ -1,4 +1,6 @@
 base_model = "deepseek/deepseek-v4.1-flash-1017"
+# 2026-12-17 协议补齐：官方没有该型号的协议说明，按用户 2026-12-17 原则默认支持服务商声明的全部协议；出现明确的不支持或仅支持部分型号的证据时再改。
+endpoints = ["openai", "anthropic", "responses"]
 # 2026-12-09 恢复 reasoning 继承：百度「深度思考」表列有本调用 ID
 #「DeepSeek-V4.1 DeepSeek-V4.1-flash-1017 deepseek-v4.1-flash-1017 1M 1M [1,393216] 32k」
 #（10-18 收录时尚未列入，属百度后续补列）。

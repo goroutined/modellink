@@ -6,7 +6,8 @@
 # 卡片原文「限时5折促销中，促销期间会对计费用量进行折算，例如实际使用1000token，按500token计费」→ 按政策落原价，促销留痕。
 # 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-01 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
 base_model = "tencent/hy4"
-endpoints = ["openai"]
+# 2026-12-17 协议补齐：模型广场详情页未公布该型号的协议，原先按仅 Chat Completions 落库；按用户 2026-12-17 原则，没有明确排除证据时默认支持服务商声明的全部协议，故补上 Anthropic。
+endpoints = ["openai", "anthropic"]
 doc = "https://www.ctyun.cn/products/AIStore"
 
 [cost_cn]

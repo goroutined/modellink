@@ -1,4 +1,6 @@
 base_model = "minimax/minimax-m3"
+# 2026-12-17 协议补齐：官方没有该型号的协议说明，按用户 2026-12-17 原则默认支持服务商声明的全部协议；出现明确的不支持或仅支持部分型号的证据时再改。
+endpoints = ["openai", "anthropic", "responses"]
 base_model_omit = ["limit.output"]
 # 2026-12-01 用户决策：doc 统一指向 help.aliyun.com 公开型号详情页（无需登录），
 # 替换原需登录的百炼控制台链接。

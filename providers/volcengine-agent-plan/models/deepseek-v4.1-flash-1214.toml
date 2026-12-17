@@ -5,6 +5,8 @@
 # 其余三项按本目录先例 omit。限时优惠按政策不入库。
 # 换算沿用本目录十进制惯例：1024K → 1_024_000，384K → 384_000。
 base_model = "deepseek/deepseek-v4.1-flash-1214"
+# 2026-12-17 协议补齐：官方没有该型号的协议说明，按用户 2026-12-17 原则默认支持服务商声明的全部协议；出现明确的不支持或仅支持部分型号的证据时再改。
+endpoints = ["openai", "anthropic", "responses"]
 base_model_omit = ["temperature", "tool_call", "structured_output"]
 doc = "https://www.volcengine.com/docs/82379/2366394?lang=zh"
 

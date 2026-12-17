@@ -7,6 +7,8 @@
 # output 遇 2 的幂用二进制（256K → 262_144，同 doubao-seed-evolving）。
 # 模态显式收敛为 text+image：canonical 含 video，火山该行未列视频。
 base_model = "minimax/minimax-m4"
+# 2026-12-17 协议补齐：官方没有该型号的协议说明，按用户 2026-12-17 原则默认支持服务商声明的全部协议；出现明确的不支持或仅支持部分型号的证据时再改。
+endpoints = ["openai", "anthropic", "responses"]
 base_model_omit = ["temperature", "tool_call", "structured_output"]
 doc = "https://www.volcengine.com/docs/82379/2366394?lang=zh"
 

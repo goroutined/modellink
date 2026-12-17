@@ -4,6 +4,8 @@
 # attachment 改 true、输入补 image/video。该行仍无思考标注
 #（对照 glm-5.3 行无思考说明），reasoning 按先例 omit。
 base_model = "zhipu/glm-5.4"
+# 2026-12-17 协议补齐：官方没有该型号的协议说明，按用户 2026-12-17 原则默认支持服务商声明的全部协议；出现明确的不支持或仅支持部分型号的证据时再改。
+endpoints = ["openai", "anthropic", "responses"]
 base_model_omit = ["reasoning", "temperature", "tool_call", "structured_output"]
 doc = "https://www.volcengine.com/docs/82379/2366394?lang=zh"
 

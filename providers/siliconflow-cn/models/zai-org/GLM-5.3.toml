@@ -1,4 +1,6 @@
 base_model = "zhipu/glm-5.3"
+# 2026-12-17 协议补齐：官方没有该型号的协议说明，按用户 2026-12-17 原则默认支持服务商声明的全部协议；出现明确的不支持或仅支持部分型号的证据时再改。
+endpoints = ["openai", "anthropic"]
 base_model_omit = ["reasoning", "temperature", "structured_output", "limit.output"]
 doc = "https://cloud.siliconflow.cn/models?target=zai-org%2FGLM-5.3"
 tool_call = true

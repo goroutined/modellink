@@ -2,6 +2,8 @@
 #「DeepSeek-V4.1-flash-1214 deepseek-v4.1-flash-1214 1M 1M [1，393216]」→ 思考能力与图片输入均继承基础模型。
 # tool_call / structured_output 无百度侧证据，按惯例 omit。
 base_model = "deepseek/deepseek-v4.1-flash-1214"
+# 2026-12-17 协议补齐：官方没有该型号的协议说明，按用户 2026-12-17 原则默认支持服务商声明的全部协议；出现明确的不支持或仅支持部分型号的证据时再改。
+endpoints = ["openai", "anthropic", "responses"]
 base_model_omit = ["tool_call", "structured_output"]
 doc = "https://cloud.baidu.com/doc/qianfan/s/rmh4stp0j"
 

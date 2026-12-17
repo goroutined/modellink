@@ -2,6 +2,8 @@
 # 价格页 0.8/2.8/0.23。推理开关/温度/结构化输出/输出上限官方未说明，随 GLM-5.3 惯例省略；
 # 模态继承 canonical（“视觉”badge 佐证，先例同 Kimi-K2.7-Code 不收窄）。
 base_model = "zhipu/glm-5.3-flash"
+# 2026-12-17 协议补齐：官方没有该型号的协议说明，按用户 2026-12-17 原则默认支持服务商声明的全部协议；出现明确的不支持或仅支持部分型号的证据时再改。
+endpoints = ["openai", "anthropic"]
 base_model_omit = ["reasoning", "temperature", "structured_output", "limit.output"]
 doc = "https://cloud.siliconflow.cn/models?target=zai-org%2FGLM-5.3-Flash"
 tool_call = true

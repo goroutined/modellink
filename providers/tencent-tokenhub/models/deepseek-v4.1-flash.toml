@@ -1,6 +1,8 @@
 # 2026-09-25：130051 语言模型表新增非直供标准 id deepseek-v4.1-flash（与原厂直供斜杠 id
 # deepseek/deepseek-flash 为同一模型不同渠道）；价格见 130055，峰谷 2026-09-26 00:00 起生效。
 base_model = "deepseek/deepseek-v4.1-flash"
+# 2026-12-17 协议补齐：腾讯云协议矩阵（130079）该型号行为 Chat Completions / Responses / Anthropic 三项全支持。
+endpoints = ["openai", "anthropic", "responses"]
 base_model_omit = ["temperature", "reasoning_options", "interleaved"]
 name = "DeepSeek V4.1 Flash"
 doc = "https://cloud.tencent.com/document/product/1823/130051"
