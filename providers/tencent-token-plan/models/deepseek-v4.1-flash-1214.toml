@@ -1,0 +1,36 @@
+# 2026-12-17 收录：130060 通用 Token Plan 型号表新增「DeepSeek-V4.1-Flash-1214 deepseek-v4.1-flash-1214」。
+# 刊例价（133811）闲时 20/80/0.4、高峰 40/160/0.8 积分每百万，峰谷窗口同 1017 条目；
+# 限时优惠行按政策不入库。长度与模态继承 canonical（同 TokenHub 130051：1M/1M/384k，图片理解）。
+base_model = "deepseek/deepseek-v4.1-flash-1214"
+base_model_omit = ["temperature"]
+endpoints = ["openai", "anthropic"]
+doc = "https://cloud.tencent.com/document/product/1823/130060"
+
+[cost_points]
+label = "闲时"
+per_tokens = 1_000_000
+input = 20
+output = 80
+cache_read = 0.4
+
+[[cost_points.tiers]]
+label = "高峰时段"
+input = 40
+output = 160
+cache_read = 0.8
+
+[cost_points.tiers.when]
+type = "conditional"
+
+[cost_points.tiers.when.time]
+timezone = "Asia/Shanghai"
+
+[[cost_points.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "09:00"
+end = "12:00"
+
+[[cost_points.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "14:00"
+end = "18:00"
