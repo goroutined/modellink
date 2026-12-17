@@ -17,12 +17,20 @@ protocol = "openai-compatible"
 api = "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
 default = true
 
-# 2026-11-15 官方撤下 Token Plan Anthropic 入口：overview/quick-start/harness-tool/codex
-# 四个官方页面均不再发布 Anthropic Base URL（用户决策：官方撤下即视为下线）。
+# Responses 端点：官方 Codex 接入指南的 Token Plan 配置为 base_url = compatible-mode/v1、wire_api = "responses"。
 [[endpoints]]
 id = "responses"
 protocol = "openai-responses"
 api = "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+
+# 2026-12-17 恢复 Anthropic 端点：官方 Claude Code 接入指南的 Token Plan 配置给出
+# ANTHROPIC_BASE_URL = https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic，
+# 常见问题写明「Token Plan 兼容 OpenAI 和 Anthropic 协议」。2026-11-15「官方撤下 Anthropic 入口」
+# 的记录已过时：官方后来在 Token Plan 专用域名下重新发布了接入地址。
+[[endpoints]]
+id = "anthropic"
+protocol = "anthropic-compatible"
+api = "https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic"
 
 # 2026-11-09 20:00 起官方上调四档额度并下调 Pro 目录价（见官方《套餐降价通知》）；
 # 新用户限时价（Lite 19.5 / Essential 39.5）按政策不入库。

@@ -1,5 +1,7 @@
 base_model = "alibaba/qwen3.8-flash"
-endpoints = ["openai"]
+# 2026-12-17 协议补齐：阿里云 Anthropic 兼容文档与 Responses 兼容文档的「支持的模型」清单列有该型号。
+# 2026-12-17 协议补齐：Token Plan 官方 Claude Code 接入指南给出 Anthropic 接入地址（ANTHROPIC_BASE_URL = https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic），常见问题写明「Token Plan 兼容 OpenAI 和 Anthropic 协议」；没有逐型号的 Anthropic 证据，按用户 2026-12-17 原则默认全部型号支持。
+endpoints = ["openai", "responses", "anthropic"]
 doc = "https://help.aliyun.com/zh/model-studio/qwen3-8-flash"
 attachment = true
 tool_call = true

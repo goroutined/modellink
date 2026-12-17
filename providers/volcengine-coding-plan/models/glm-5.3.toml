@@ -1,5 +1,6 @@
 base_model = "zhipu/glm-5.3"
-endpoints = ["openai", "anthropic"]
+# 2026-12-17 协议补齐：Coding Plan 官方 Codex 接入页配置 base_url = https://ark.cn-beijing.volces.com/api/coding/v3、wire_api = "responses"；没有逐型号的 Responses 证据，按用户 2026-12-17 原则默认全部型号支持。
+endpoints = ["openai", "anthropic", "responses"]
 base_model_omit = ["temperature", "structured_output"]
 doc = "https://www.volcengine.com/docs/82379/1925114"
 

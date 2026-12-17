@@ -1,5 +1,6 @@
 base_model = "zhipu/glm-5.3"
-endpoints = ["openai", "responses"]
+# 2026-12-17 协议补齐：Token Plan 官方 Claude Code 接入指南给出 Anthropic 接入地址（ANTHROPIC_BASE_URL = https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic），常见问题写明「Token Plan 兼容 OpenAI 和 Anthropic 协议」；没有逐型号的 Anthropic 证据，按用户 2026-12-17 原则默认全部型号支持。
+endpoints = ["openai", "responses", "anthropic"]
 # 2026-12-01 用户决策：doc 由套餐总览页改为 help.aliyun.com 公开型号详情页。
 doc = "https://help.aliyun.com/zh/model-studio/glm-5-3"
 reasoning = true
