@@ -408,12 +408,18 @@ function newestModelEntry(entries) {
   })[0];
 }
 
+// 系列内的版本行按发布时间从新到旧排列；发布日期相同的保持目录原有顺序（sort 为稳定排序）。
+function byReleaseDateDesc(left, right) {
+  return String(right[1].release_date ?? right[1].last_updated ?? "")
+    .localeCompare(String(left[1].release_date ?? left[1].last_updated ?? ""));
+}
+
 function modelSeriesEntries(id) {
   const current = state.catalog.models[id];
   if (!current?.series) return current ? [[id, current]] : [];
   return Object.entries(state.catalog.models)
     .filter(([candidateId, model]) => labIdFor(candidateId) === labIdFor(id) && model.series === current.series)
-    .sort((left, right) => String(left[1].release_date ?? "").localeCompare(String(right[1].release_date ?? "")) || left[0].localeCompare(right[0]));
+    .sort(byReleaseDateDesc);
 }
 
 function modelVersionLabel(id, model) {
@@ -492,7 +498,7 @@ function renderModels() {
         <th>${sortHeader("context", "上下文窗口")}</th><th>最大输入</th><th>最大输出</th><th>模态</th><th>推理能力</th><th>工具调用</th><th>结构化输出</th><th>温度参数</th><th>开放权重</th>
         <th>${sortHeader("price", "服务商价格（输入 / 输出）")}</th><th>${sortHeader("release_date", "发布日期")}</th><th>${sortHeader("last_updated", "更新时间")}</th>
       </tr></thead><tbody>${groups.map(({ members, visibleMembers, representative }) => {
-        const children = visibleMembers.filter(([id]) => id !== representative[0]);
+        const children = visibleMembers.filter(([id]) => id !== representative[0]).sort(byReleaseDateDesc);
         return renderModelRow(representative, { seriesMembers: members })
           + children.map((entry) => renderModelRow(entry, { versionRow: true })).join("");
       }).join("")}</tbody></table></div></div>` : '<div class="empty-state">没有符合当前条件的模型。</div>');
