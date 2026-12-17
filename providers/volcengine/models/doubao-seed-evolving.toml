@@ -1,3 +1,6 @@
+# 2026-12-17：官方降价，输入 6 → 3、输出 30 → 15、缓存命中 1.2 → 0.15（元每百万 tokens）。
+# 同日深度思考文档改版：minimal 关闭思考，medium 映射为 high，xhigh / ultra 映射为 max，
+# 有效档位由 minimal / low / medium / high 改为 low / high / max（默认仍为 high）。
 base_model = "bytedance/doubao-seed-evolving"
 base_model_omit = ["temperature"]
 endpoints = ["openai", "responses", "anthropic"]
@@ -12,20 +15,20 @@ endpoints = ["openai", "responses"]
 type = "effort"
 field = "reasoning_effort"
 endpoints = ["openai"]
-values = ["minimal", "low", "medium", "high"]
+values = ["low", "high", "max"]
 default = "high"
 
 [[reasoning_options]]
 type = "effort"
 field = "reasoning.effort"
 endpoints = ["responses"]
-values = ["minimal", "low", "medium", "high"]
+values = ["low", "high", "max"]
 default = "high"
 
 [interleaved]
 field = "reasoning_content"
 
 [cost_cn]
-input = 6
-output = 30
-cache_read = 1.2
+input = 3
+output = 15
+cache_read = 0.15
