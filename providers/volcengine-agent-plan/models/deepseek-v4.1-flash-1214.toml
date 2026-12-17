@@ -1,15 +1,15 @@
 # 2026-12-15 收录：Agent Plan 支持模型表新增行「文本生成（进阶）| deepseek-v4.1-flash-1214 |
-# 上下文窗口：1049K 最大输出：384K | 文本 图片 视频」，Medium / Large / Max 支持，Small 不支持。
+# 上下文窗口：1024K 最大输出：384K | 文本 图片 视频」，Medium / Large / Max 支持，Small 不支持。
+# 2026-12-17 官方行上下文窗口由 1049K 改为 1024K，limit.context 同步由 1_049_000 改为 1_024_000。
 # 该行无思考、温度、工具调用、结构化输出的单独标注：reasoning 按用户 2026-12-13 决策继承基础模型，
 # 其余三项按本目录先例 omit。限时优惠按政策不入库。
-# 换算沿用本目录十进制惯例：官方行写 1049K → 1_049_000（同 minimax-m4 条目，官方行同为 1049K）；
-# output 384K → 384_000。注意同目录 deepseek-v4.1-flash 条目官方行写的是 1024K，落 1_024_000。
+# 换算沿用本目录十进制惯例：1024K → 1_024_000，384K → 384_000。
 base_model = "deepseek/deepseek-v4.1-flash-1214"
 base_model_omit = ["temperature", "tool_call", "structured_output"]
 doc = "https://www.volcengine.com/docs/82379/2366394?lang=zh"
 
 [limit]
-context = 1_049_000
+context = 1_024_000
 output = 384_000
 
 [modalities]
