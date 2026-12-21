@@ -1,7 +1,7 @@
 # 2026-12-05 收录：套餐总览页「智谱 AI」段新增「glm-5.4 推理模型、视觉理解、文本生成」
 #（glm-5.3 / glm-5.2 仅「推理模型、文本生成」）。套餐总览未给长度，限制取按量型号页
 #（上下文 1048576 / 最大输出 131072；与按量渠道条目同口径）。「视觉理解」→ 输入模态
-# 显式写 text+image（不继承 canonical 的 video/pdf，与按量渠道同口径）。
+# 显式写模态，不继承 canonical 的 pdf（与按量渠道同口径；2026-12-21 起为 text+image+video）。
 base_model = "zhipu/glm-5.4"
 # 2026-12-17 协议补齐：Token Plan 官方 Claude Code 接入指南给出 Anthropic 接入地址（ANTHROPIC_BASE_URL = https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic），常见问题写明「Token Plan 兼容 OpenAI 和 Anthropic 协议」；没有逐型号的 Anthropic 证据，按用户 2026-12-17 原则默认全部型号支持。
 endpoints = ["openai", "responses", "anthropic"]
@@ -13,5 +13,6 @@ context = 1_048_576
 output = 131_072
 
 [modalities]
-input = ["text", "image"]
+# 2026-12-21 输入模态补视频：百炼国区模型接口对 glm-5.4 的请求模态为 Text、Image、Video，且基础模型支持视频输入；公开型号页当时仍写「输入模态 Text Image」，以接口为准并在此留痕。
+input = ["text", "image", "video"]
 output = ["text"]

@@ -2,7 +2,7 @@
 # 官方型号页（华北2）逐字：输入模态 Text Image、输出 Text；Function Calling / 结构化输出 /
 # 前缀续写 / cache 缓存支持，联网搜索 / 批量推理不支持；最大输入 1048576、最大输出 131072、
 # 上下文 1048576、思考模式下同值、最大思维链 131072；价格 8 / 28 / 2 元每百万。
-# 模态显式覆盖为 text+image：canonical 含 video/pdf，阿里侧型号页无对应能力项。
+# 模态显式覆盖为 text+image+video：canonical 含 pdf，阿里侧没有文件输入的能力项。
 # 思考参数阿里侧无精确章节（deep-thinking 支持模型表未列 glm-5.4，型号页仅给「思考模式下」
 # 限制值）；档位与默认按智谱官方思考文档（glm-5.4 仅支持 low/high/max、默认 max、不支持
 # 关闭），与同目录 glm-5.3 条目同构。
@@ -40,7 +40,8 @@ input = 1_048_576
 output = 131_072
 
 [modalities]
-input = ["text", "image"]
+# 2026-12-21 输入模态补视频：百炼国区模型接口对 glm-5.4 的请求模态为 Text、Image、Video，且基础模型支持视频输入；公开型号页当时仍写「输入模态 Text Image」，以接口为准并在此留痕。
+input = ["text", "image", "video"]
 output = ["text"]
 
 [cost_cn]
