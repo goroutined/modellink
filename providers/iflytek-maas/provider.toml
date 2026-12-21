@@ -3,13 +3,15 @@
 # 改用按平台命名的通用 id，展示名对应平台而不是某一个型号。
 # 调用地址与三种协议入口取自官方模型清单接口
 #（maas.xfyun.cn/api/v1/gpt-finetune/model/base/list-v2）中各型号的 urls 字段。
-# 鉴权方式没有公开文档，这里按 Bearer API Key 声明，待模型广场详情页或协议文档公布后复核。
+# 鉴权：官方「开源模型 API · 文本对话」文档写明 Authorization: Bearer $APIKEY（API Key 在「API 调用 / APIKEY 管理」
+# 界面获取），并写明星火模型与开源模型的调用方式一致。
+# 三种协议的完整地址（同一文档）：/v2/chat/completions、/v1/responses、/anthropic/v1/messages。
 name = "讯飞星辰 MaaS"
 env = ["IFLYTEK_MAAS_API_KEY"]
 npm = "@ai-sdk/openai-compatible"
 protocol = "openai-compatible"
 api = "https://maas-api.cn-huabei-1.xf-yun.com/v2"
-doc = "https://maas.xfyun.cn/"
+doc = "https://maas.xfyun.cn/document/guide/3%E3%80%81API%20%E6%8E%A5%E5%8F%A3/3.2%20%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8BAPI/3.2.1%20%E6%96%87%E6%9C%AC%E5%AF%B9%E8%AF%9D.html"
 
 [links]
 models = "https://maas.xfyun.cn/"

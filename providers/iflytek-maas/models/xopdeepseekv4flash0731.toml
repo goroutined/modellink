@@ -1,0 +1,45 @@
+# 2026-12-21 收录：讯飞星辰 MaaS 托管的第三方型号「DeepSeek-V4-Flash-0731」（serviceId = xopdeepseekv4flash0731），仓库已有对应的基础模型，
+# 按用户 2026-12-21 决定收录。调用名、上下文标签、价格取自官方模型清单接口（list-v2）该行。
+# 协议依据官方「开源模型 API · 文本对话」文档（以 xopglm53 为示例型号）：OpenAI Chat（/v2/chat/completions）、
+# OpenAI Responses（/v1/responses）、Anthropic（/anthropic/v1/messages）三种。
+# 参数（同一文档）：temperature 取值 [0, 1]、默认 0.7；支持 tools / tool_choice；
+# Responses 的 text.format 支持 json_object 与 json_schema；Chat 响应含 reasoning_content。
+# 思考参数（同一文档）：enable_thinking 默认 false；reasoning_effort 取 high / max、默认 high，文档写明
+# 当前支持 GLM-5.3、GLM-5.2、DeepSeek-V4-Flash、DeepSeek-V4-Pro（low、medium 映射为 high，xhigh 映射为 max）；
+# Responses 的 reasoning.effort 取 low / medium / high。Anthropic 的思考参数文档未给出取值，暂不声明。
+# doc 为模型广场的型号详情页：地址格式由用户提供，id 取自官方模型清单接口该行的 id 字段。
+base_model = "deepseek/deepseek-v4-flash-0731"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://maas.xfyun.cn/modelSquare/base/2621705736811530"
+temperature = true
+tool_call = true
+structured_output = true
+
+[[reasoning_options]]
+type = "toggle"
+field = "enable_thinking"
+endpoints = ["openai"]
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["high", "max"]
+default = "high"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning.effort"
+endpoints = ["responses"]
+values = ["low", "medium", "high"]
+
+[interleaved]
+field = "reasoning_content"
+
+[limit]
+context = 1000000
+
+[cost_cn]
+input = 3
+output = 9
+cache_read = 0.1

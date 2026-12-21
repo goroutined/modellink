@@ -7,10 +7,13 @@
 # 按「有截止日的限时折扣」写法：顶层为刊例价，折扣价写成带截止日的档位。日期只到「日」，
 # 截止时刻是 12-31 10:00，取 to = 2026-12-31（不含）：12-31 当天起按刊例价估价，估价不会低于实际费用。
 # 折扣开始日期官方未给出，档位不写 from；折扣结束后清理该档位。
-# 思考开关、最大输出、温度等参数没有公开文档，不写 reasoning_options 等字段。
+# doc 为模型广场的型号详情页：地址格式由用户提供，id 取自官方模型清单接口该行的 id 字段（2628905721051136）。
+# 思考开关、最大输出、温度等参数：星火模型的 API 文档页正文未能读取到，暂不声明 reasoning_options 等字段。
+# 协议与鉴权另有官方依据：「开源模型 API · 文本对话」文档给出同样的三种协议入口，并写明鉴权为
+# Authorization: Bearer $APIKEY、与其余模型的调用方式一致。
 base_model = "iflytek/spark-x2.6"
 endpoints = ["openai", "anthropic", "responses"]
-doc = "https://maas.xfyun.cn/"
+doc = "https://maas.xfyun.cn/modelSquare/base/2628905721051136"
 
 [cost_cn]
 label = "刊例价"

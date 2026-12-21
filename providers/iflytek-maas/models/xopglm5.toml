@@ -1,0 +1,25 @@
+# 2026-12-21 收录：讯飞星辰 MaaS 托管的第三方型号「GLM-5」（serviceId = xopglm5），仓库已有对应的基础模型，
+# 按用户 2026-12-21 决定收录。调用名、上下文标签、价格取自官方模型清单接口（list-v2）该行。
+# 协议依据官方「开源模型 API · 文本对话」文档（以 xopglm53 为示例型号）：OpenAI Chat（/v2/chat/completions）、
+# OpenAI Responses（/v1/responses）、Anthropic（/anthropic/v1/messages）三种。
+# 参数（同一文档）：temperature 取值 [0, 1]、默认 0.7；支持 tools / tool_choice；
+# Responses 的 text.format 支持 json_object 与 json_schema；Chat 响应含 reasoning_content。
+# 思考参数：文档只写 enable_thinking「仅部分模型支持」，未列出该型号，reasoning_effort 的支持清单也不含该型号，暂不声明。
+# doc 为模型广场的型号详情页：地址格式由用户提供，id 取自官方模型清单接口该行的 id 字段。
+base_model = "zhipu/glm-5"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://maas.xfyun.cn/modelSquare/base/2604335577187337"
+temperature = true
+tool_call = true
+structured_output = true
+
+[interleaved]
+field = "reasoning_content"
+
+[limit]
+context = 200000
+
+[cost_cn]
+input = 6
+output = 22
+cache_read = 1.2
