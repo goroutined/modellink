@@ -1,0 +1,17 @@
+# 2026-12-21 收录：官方 Chat 文档的模型表新增 LongCat-2.6-Flash-Preview。
+# 协议：最佳实践页写明覆盖三大 API 协议，并分别给出 Claude Code、Codex、OpenCode 的接入配置 → 三协议。
+# 思考：Chat 文档请求示例为 thinking.type = enabled；最佳实践页的 Anthropic 参数为 thinking.type = adaptive
+# 与 output_config.effort = max。effort 的完整取值范围官方未列出，暂不声明 effort 档位。
+# 输出上限：最佳实践页「给足 256K（262144）输出上限」→ limit.output = 262_144；上下文长度官方未说明，省略。
+# 价格：定价页目前只列出 LongCat-2.5，没有该型号的价格，暂不写 cost。
+base_model = "meituan/longcat-2.6-flash-preview"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://longcat.chat/platform/docs/zh/api/chat"
+
+[[reasoning_options]]
+type = "toggle"
+field = "thinking.type"
+endpoints = ["openai", "anthropic"]
+
+[interleaved]
+field = "reasoning_content"

@@ -1,0 +1,32 @@
+# 2026-12-21 首次见于官方文档收录；官方未公布发布日期，release_date 取观察日期。
+# 官方模型参数参考页：上下文长度 1,048,576（1M），max_tokens 上限 262,144（256K）；
+# temperature 为固定值（开启思考 1.0、关闭思考 0.7），传入其他值会被覆盖。最佳实践页写明支持图片输入
+#（PNG、JPG、JPEG、WebP、GIF），思考链与最终回答共享单轮 max_tokens 预算。
+# 工具调用、结构化输出官方未说明，暂不声明。Hugging Face 未查到公开权重。
+name = "LongCat-2.6-Flash-Preview"
+description = "美团 LongCat 的 Flash 预览版模型，支持图片输入与 256K 输出上限，面向前端页面、交互应用与 3D 场景等复杂代码生成任务。"
+family = "longcat"
+release_date = "2026-12-21"
+last_updated = "2026-12-21"
+attachment = true
+reasoning = true
+temperature = false
+open_weights = false
+
+[limit]
+context = 1_048_576
+output = 262_144
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]
+
+[[links]]
+label = "LongCat Chat API 文档"
+url = "https://longcat.chat/platform/docs/zh/api/chat"
+type = "docs"
+
+[[links]]
+label = "LongCat 模型参数参考"
+url = "https://longcat.chat/platform/docs/zh/api/model-params"
+type = "docs"
