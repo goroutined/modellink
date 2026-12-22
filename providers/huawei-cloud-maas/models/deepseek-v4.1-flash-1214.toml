@@ -1,0 +1,59 @@
+# 2026-12-22 收录：MaaS 模型列表的「deepseek-v4.1-flash-1017 deepseek-v4.1-flash-1214」行与接口文档 021 / 022
+# 的「支持的模型」表均已列出 1214；规格、思考开关、reasoning_effort 档位与 1017 条目相同。
+# 价格页有 1214 的独立价格行，但峰谷时段与 1017 不同（官方逐字）：
+#「DeepSeek-V4.1-Flash-1214：高峰时段：工作日09:00-12:00，14:00-18:00；空闲时段：其余时段，包括周末及中国法定节假日全天」。
+# 高峰 2 / 8 / 0.04，空闲 1 / 4 / 0.02 → 顶层为空闲价，高峰档按工作日窗口匹配并排除法定节假日。
+base_model = "deepseek/deepseek-v4.1-flash-1214"
+base_model_omit = ["structured_output"]
+endpoints = ["openai", "anthropic"]
+doc = "https://support.huaweicloud.com/model-call-maas/model-call-021.html"
+
+[[reasoning_options]]
+type = "toggle"
+field = "chat_template_kwargs.thinking"
+endpoints = ["openai", "anthropic"]
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai", "anthropic"]
+values = ["none", "low", "high", "max"]
+default = "high"
+
+[interleaved]
+field = "reasoning_content"
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 393_216
+
+[cost_cn]
+label = "空闲时段"
+input = 1
+output = 4
+cache_read = 0.02
+
+[[cost_cn.tiers]]
+label = "高峰时段"
+input = 2
+output = 8
+cache_read = 0.04
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.time]
+timezone = "Asia/Shanghai"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "09:00"
+end = "12:00"
+holiday = "exclude_cn_statutory"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "14:00"
+end = "18:00"
+holiday = "exclude_cn_statutory"
