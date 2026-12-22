@@ -1,0 +1,24 @@
+# 2026-12-22 首次见于 Kimi Code 官方模型页收录；官方未公布发布日期，release_date 取观察日期。
+# 官方逐字：「第一代 Flash 模型，支持 100 万上下文窗口，原生支持图片和视频输入，平衡速度、成本与性能，
+# 在代码、推理和 Agent 任务上均有不错的表现」；「仅支持思考模式，关闭思考的请求会被拒绝」。
+# 最大输出、参数规模、是否开放权重官方未说明；Hugging Face 未查到公开权重。
+name = "Kimi K3.2 Flash"
+description = "月之暗面 Kimi K3.2 系列的 Flash 模型，支持 1M 上下文与图片、视频输入，兼顾速度、成本与性能，侧重代码、推理和智能体任务。"
+family = "kimi-k3.2"
+release_date = "2026-12-22"
+last_updated = "2026-12-22"
+attachment = true
+reasoning = true
+open_weights = false
+
+[limit]
+context = 1_048_576
+
+[modalities]
+input = ["text", "image", "video"]
+output = ["text"]
+
+[[links]]
+label = "Kimi Code 模型说明"
+url = "https://www.kimi.com/code/docs/kimi-code/models.html"
+type = "docs"

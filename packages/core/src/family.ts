@@ -76,6 +76,7 @@ export const ModelFamilyValues = [
   "kimi-k2",
   "kimi-k3",
   "kimi-k3.1",
+  "kimi-k3.2",
   "kimi-free",
   "kimi-thinking",
 

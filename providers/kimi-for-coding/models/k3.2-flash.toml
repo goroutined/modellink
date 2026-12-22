@@ -1,0 +1,16 @@
+# 2026-12-22 收录：Kimi Code 官方模型页新增 K3.2 Flash（模型 ID k3.2-flash）。官方逐字：上下文「最高 1048576」，
+# 多模态「图片、视频」，思考程度「reasoning_effort low / high / max（默认 high）」，「不支持关闭思考」；
+# 套餐门槛为新套餐 Plus 及以上、老套餐 Andante 及以上。
+base_model = "moonshot/kimi-k3.2-flash"
+endpoints = ["openai", "anthropic"]
+doc = "https://www.kimi.com/code/docs/kimi-code/models.html"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["low", "high", "max"]
+default = "high"
+
+[interleaved]
+field = "reasoning_content"
