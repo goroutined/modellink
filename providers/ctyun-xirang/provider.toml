@@ -24,6 +24,13 @@ id = "anthropic"
 protocol = "anthropic-compatible"
 api = "https://ai.ctaigw.cn"
 
+# 2026-12-23 模型广场详情页「调用协议」列出 Responses 的型号（deepseek-v4.1-flash-1214、hy4-flash）。
+# 详情页只给出协议名称，地址沿用 OpenAI 兼容的 base（SDK 自动拼接 /responses），待页面补充地址后复核。
+[[endpoints]]
+id = "responses"
+protocol = "openai-responses"
+api = "https://ai.ctaigw.cn/v1"
+
 # 2026-12-01 可信 Token 专区（机密推理）模型使用独立请求地址（专区文档 11099422 逐字：
 # OpenAI兼容 https://tokenhub-trust-zone.ctaigw.cn/v1/chat/completions；Anthropic兼容
 # https://tokenhub-trust-zone.ctaigw.cn/v1/messages），aici-* 条目引用以下专区端点而非默认端点。

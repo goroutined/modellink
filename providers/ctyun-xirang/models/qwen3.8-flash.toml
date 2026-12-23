@@ -1,0 +1,23 @@
+# 2026-12-23 按星辰 TokenHub 模型广场详情页同步：调用名 qwen3.8-flash；模型 ID 865d804fa96848bbad8d047707f33565。
+# 规格 页面「模型限制」一节未给出，继承 canonical；输入模态 文本、图像、视频。
+# 能力 Function Call、Cache缓存、结构化输出、联网搜索（详情页未列出思考模式，reasoning 继承 canonical）；协议 /v1/chat/completions。
+# 价格（元/百万 Tokens）：平价 0.8 / 2.7 / 缓存命中 0.1，无峰谷
+# 页面「模型限制」一节未给出长度，继承 canonical；TPM 5,000,000 / RPM 3,000 不入库；「联网搜索 ¥4/千次」为按次计价，不入库。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-23 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "alibaba/qwen3.8-flash"
+endpoints = ["openai"]
+doc = "https://www.ctyun.cn/products/AIStore"
+tool_call = true
+structured_output = true
+
+attachment = true
+
+[modalities]
+input = ["text", "image", "video"]
+output = ["text"]
+
+[cost_cn]
+label = "忙时"
+input = 0.8
+output = 2.7
+cache_read = 0.1

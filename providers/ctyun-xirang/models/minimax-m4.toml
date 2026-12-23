@@ -1,0 +1,27 @@
+# 2026-12-23 按星辰 TokenHub 模型广场详情页同步：调用名 minimax-m4；模型 ID b7db6774bb164c018b244734cf35ad09。
+# 规格 1024K / 最大输入 1024K / 最大输出 未给出（二进制口径同仓库天翼既有条目）；输入模态 文本、图像、视频。
+# 能力 Function Call、Cache缓存、结构化输出（详情页未列出思考模式，reasoning 继承 canonical）；协议 /v1/chat/completions + /v1/messages。
+# 价格（元/百万 Tokens）：平价 5 / 20 / 缓存命中 0.3，无峰谷
+# 页面「模型限制」未给出最大输出；TPM 5,000,000 / RPM 3,000 不入库。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-23 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "minimax/minimax-m4"
+endpoints = ["openai", "anthropic"]
+doc = "https://www.ctyun.cn/products/AIStore"
+tool_call = true
+structured_output = true
+
+attachment = true
+
+[modalities]
+input = ["text", "image", "video"]
+output = ["text"]
+
+[limit]
+context = 1048576
+input = 1048576
+
+[cost_cn]
+label = "忙时"
+input = 5
+output = 20
+cache_read = 0.3

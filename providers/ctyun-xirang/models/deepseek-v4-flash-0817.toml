@@ -53,3 +53,4 @@ end = "24:00"
 days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 start = "00:00"
 end = "09:00"
+# 2026-12-23 按模型广场详情页同步优惠时段：12:00-14:00、18:00-09:00。

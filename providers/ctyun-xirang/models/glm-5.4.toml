@@ -1,0 +1,28 @@
+# 2026-12-23 按星辰 TokenHub 模型广场详情页同步：调用名 glm-5.4；模型 ID 1913bbb8f7d04e3aa03657f5cb01c1df。
+# 规格 1024K / 最大输入 1024K / 最大输出 128K（二进制口径同仓库天翼既有条目）；输入模态 文本、图像。
+# 能力 Function Call、Cache缓存、结构化输出（详情页未列出思考模式，reasoning 继承 canonical）；协议 /v1/chat/completions + /v1/messages。
+# 价格（元/百万 Tokens）：平价 8 / 28 / 缓存命中 2，无峰谷
+#「最大思考 128K」与 TPM 5,000,000 / RPM 3,000 不入库；「联网搜索 ¥4/千次」为按次计价，不入库。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-23 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "zhipu/glm-5.4"
+endpoints = ["openai", "anthropic"]
+doc = "https://www.ctyun.cn/products/AIStore"
+tool_call = true
+structured_output = true
+
+attachment = true
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]
+
+[limit]
+context = 1048576
+input = 1048576
+output = 131072
+
+[cost_cn]
+label = "忙时"
+input = 8
+output = 28
+cache_read = 2

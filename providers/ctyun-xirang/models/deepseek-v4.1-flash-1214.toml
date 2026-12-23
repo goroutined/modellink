@@ -1,0 +1,55 @@
+# 2026-12-23 按星辰 TokenHub 模型广场详情页同步：调用名 deepseek-v4.1-flash-1214；模型 ID 272c4243daed416da240bae143e060ad。
+# 规格 1024K / 最大输入 1024K / 最大输出 384K（二进制口径同仓库天翼既有条目）；输入模态 文本、图像。
+# 能力 Function Call、Cache缓存、结构化输出、联网搜索（详情页未列出思考模式，reasoning 继承 canonical）；协议 /v1/chat/completions + /v1/messages + /v1/responses。
+# 价格（元/百万 Tokens）：标准时段(忙时) 2 / 8、缓存命中 0.04；优惠时段(闲时，12:00-14:00、18:00-09:00) 1 / 4、缓存命中 0.02；无 cache_write 行
+#「最大思考 Token 长度 384K」与 TPM 5,000,000 / RPM 3,000 不入库；「联网搜索 ¥4/千次」为按次计价，不入库。
+# 数据来源：星辰 TokenHub 模型广场详情页（登录态，2026-12-23 读取；公开源无此数据），doc 沿用匿名可访问的官方页。
+base_model = "deepseek/deepseek-v4.1-flash-1214"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://www.ctyun.cn/products/AIStore"
+tool_call = true
+structured_output = true
+
+attachment = true
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]
+
+[limit]
+context = 1048576
+input = 1048576
+output = 393216
+
+[cost_cn]
+label = "忙时"
+input = 2
+output = 8
+cache_read = 0.04
+
+[[cost_cn.tiers]]
+label = "闲时"
+input = 1
+output = 4
+cache_read = 0.02
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.time]
+timezone = "Asia/Shanghai"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+start = "12:00"
+end = "14:00"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+start = "18:00"
+end = "24:00"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+start = "00:00"
+end = "09:00"
