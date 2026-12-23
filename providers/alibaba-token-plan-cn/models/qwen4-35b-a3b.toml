@@ -1,0 +1,18 @@
+# 2026-12-23 收录：Token Plan 个人版概览页的千问模型表新增「qwen4-35b-a3b 推理模型、视觉理解、文本生成」。
+# Token Plan 为订阅制，没有按量单价，不写 cost（同目录既有惯例）。
+# 长度取官方型号页：上下文 100 万 Token。2026-12-23 按用户规则取「默认模式」的上限：深度思考文档写明该型号
+# 默认开启思考，故取思考模式一组，最大输入 983K、最大输出 256K（最大输入原取非思考模式的 991K）；
+# 精确值取百炼国区控制台模型接口（listFoundationModels）对该型号的返回：reasoningMaxInputTokens 983616、
+# reasoningMaxOutputTokens 262144，与型号页的约数 983K / 256K 对应（非思考模式为 maxInputTokens 991808、maxOutputTokens 131072）；输入模态（文本、图像、视频）与工具调用、结构化输出继承基础模型，与型号页一致。
+# 思考参数：Token Plan 常见问题「支持思考模式的模型」只点名 qwen4-max、qwen3.8-max、qwen3.8-flash、
+# qwen3.7-max、qwen3.7-plus 等，没有列出该型号；按量渠道的思考参数不作推导，暂不声明 reasoning_options。
+# 协议：Token Plan 声明 OpenAI / Responses / Anthropic 三种，官方没有该型号的排除说明，
+# 按用户 2026-12-17 原则默认全部支持。
+base_model = "alibaba/qwen4-35b-a3b"
+endpoints = ["openai", "responses", "anthropic"]
+doc = "https://help.aliyun.com/zh/model-studio/qwen4-35b-a3b"
+
+[limit]
+context = 1_000_000
+input = 983_616
+output = 262_144
