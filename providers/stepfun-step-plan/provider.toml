@@ -22,11 +22,9 @@ id = "anthropic"
 protocol = "anthropic-compatible"
 api = "https://api.stepfun.com/step_plan"
 
-[[plans_cn]]
-name = "Mini"
-price_month = 49
-usage = "每月 400M Credits"
-
+# 2026-12-24 按套餐与计费页现行表更新为在售三档。原文「Mini 已停止新购。2026 年 11 月 20 日前
+# 已订阅 Mini 或 Max（40,000M / ¥699）的用户，原套餐的额度与价格在订阅期内保持不变」：
+# 即 Mini（49 元 / 400M Credits）与旧 Max（699 元 / 40,000M Credits）已停止新购，老用户订阅期内不变。
 [[plans_cn]]
 name = "Plus"
 price_month = 99
@@ -39,5 +37,5 @@ usage = "每月 8,000M Credits"
 
 [[plans_cn]]
 name = "Max"
-price_month = 699
-usage = "每月 40,000M Credits"
+price_month = 399
+usage = "每月 20,000M Credits"

@@ -1,0 +1,27 @@
+# 2026-12-24 收录：Step Plan 推理模型接入页的模型表新增该型号，逐字
+# 「deepseek-v4.1-flash | DeepSeek V4.1 Flash，第三方推理模型，月度使用上限为套餐月度 Credit 的 10%」。
+# 订阅制无型号级单价（同 step-5 先例不写 cost）。Step Plan 接口只有 Chat Completion
+# （/step_plan/v1/chat/completions）与 Messages（/step_plan/v1/messages）两协议，该页没有 Responses。
+# 月度上限：套餐与计费页逐字「每月 Credit 额度中，DeepSeek V4.1 Flash 的月度使用上限为套餐月度总额度的 10%。
+# Step 系列模型与 DeepSeek V4.1 Flash 共用套餐总余额；调用 Step 系列模型不占用 DeepSeek 额度」。
+# 分时段扣减：同页「调用 DeepSeek V4.1 Flash 时，所有 Credit 套餐均按高峰 2 倍、低谷 1 倍扣减」。
+# 推理强度：接入页写明 Chat Completion 用 reasoning_effort、Messages 用 output_config.effort，
+# 模型说明指向 DeepSeek V4.1 Flash 型号页（档位 none、low、high、max，默认 high，none 关闭思考）。
+# 规格、模态、工具与结构化输出继承基础模型；Step Plan 文档没有单独说明，不从按量渠道推导。
+base_model = "deepseek/deepseek-v4.1-flash-1214"
+endpoints = ["openai", "anthropic"]
+doc = "https://platform.stepfun.com/docs/zh/step-plan/integrations/reasoning-api"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["none", "low", "high", "max"]
+default = "high"
+
+[[reasoning_options]]
+type = "effort"
+field = "output_config.effort"
+endpoints = ["anthropic"]
+values = ["none", "low", "high", "max"]
+default = "high"

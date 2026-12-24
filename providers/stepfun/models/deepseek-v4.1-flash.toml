@@ -1,0 +1,72 @@
+# 2026-12-24 收录：阶跃开放平台按量渠道新增三方模型，调用名 deepseek-v4.1-flash。
+# 型号页逐字：「模型支持文本、图片与视频输入，提供 1M tokens 上下文窗口与最高 384K tokens 输出，支持思考与非思考模式」；
+# 「DeepSeek V4.1 Flash 支持 Chat Completions、Messages 和 Responses 三种 API 调用方式」；
+# 「默认开启思考模式（推理强度为 high），传入 none 可关闭思考模式」，推理强度为 low、high、max。
+# 型号页未标注版本快照；推理档位、默认值与峰谷价格均与 DeepSeek 官方当前的 V4.1-Flash-1214 一致，故指向 1214 快照。
+# 定价页逐字：低谷时段 1.00 / 0.02 / 4.00，高峰时段 2.00 / 0.04 / 8.00（输入未命中 / 命中 / 输出）；
+# 「高峰时段为北京时间周一至周五 09:00–12:00、14:00–18:00，不含中国法定节假日；其余时段为低谷时段」。
+# 推理指南：「在思考模式下，temperature 传入不报错但不生效」，默认开启思考，同 DeepSeek 官方条目记为 false。
+base_model = "deepseek/deepseek-v4.1-flash-1214"
+endpoints = ["openai", "anthropic", "responses"]
+doc = "https://platform.stepfun.com/docs/zh/guides/models/deepseek-v4-1-flash"
+temperature = false
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning_effort"
+endpoints = ["openai"]
+values = ["none", "low", "high", "max"]
+default = "high"
+
+[[reasoning_options]]
+type = "effort"
+field = "output_config.effort"
+endpoints = ["anthropic"]
+values = ["none", "low", "high", "max"]
+default = "high"
+
+[[reasoning_options]]
+type = "effort"
+field = "reasoning.effort"
+endpoints = ["responses"]
+values = ["none", "low", "high", "max"]
+default = "high"
+
+# 384K 按阶跃自身的十进制口径（同 step-5 的 64K → 64_000）。
+[limit]
+output = 384_000
+
+# 视频仅经 Responses API 的 input_video 传入公网视频 URL。
+[modalities]
+input = ["text", "image", "video"]
+output = ["text"]
+
+[cost_cn]
+label = "低谷时段"
+input = 1
+output = 4
+cache_read = 0.02
+
+[[cost_cn.tiers]]
+label = "高峰时段"
+input = 2
+output = 8
+cache_read = 0.04
+
+[cost_cn.tiers.when]
+type = "conditional"
+
+[cost_cn.tiers.when.time]
+timezone = "Asia/Shanghai"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "09:00"
+end = "12:00"
+holiday = "exclude_cn_statutory"
+
+[[cost_cn.tiers.when.time.windows]]
+days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+start = "14:00"
+end = "18:00"
+holiday = "exclude_cn_statutory"
