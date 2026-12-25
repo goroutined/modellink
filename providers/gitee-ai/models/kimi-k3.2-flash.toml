@@ -1,0 +1,21 @@
+# 2026-12-25 收录：Gitee AI 服务清单新增，ident「kimi-k3.2-flash」，服务 id 36764。
+# remark 逐字「Kimi K3.2 Flash 是月之暗面推出的高性价比多模态大模型，支持百万 Token 上下文，
+# 兼顾响应速度、推理能力与使用成本，适用于高频交互、智能编程及 Agent 应用」。
+# 标签：大语言模型、多模态、1M（context_size_1M）、缓存支持；没有最大输出与最大输入标签。
+# 价格（operations 接口「文本对话」v1/chat/completions，specified，元每百万）：
+# 输入 2、输出 8、缓存命中 0.04、缓存写入 2；time_of_use 未启用，无闲时价。
+# 服务能力字段给出上下文 1,000,000、输入模态 text 与 image、推理档位 low / medium / high / xhigh / max；
+# 详情描述另写「原生支持文本、图片和视频输入」。按用户 2026-12-13 决策，多模态标签下输入模态继承基础模型。
+# 该服务的参数记录只有 stream，没有思考开关或推理强度参数的记录，故不声明 reasoning_options；
+# 思考能力继承基础模型。Gitee 没有最大输出的证据，不声明 limit.output。
+base_model = "moonshot/kimi-k3.2-flash"
+doc = "https://moark.com/serverless-api?service=36764"
+
+[limit]
+context = 1_000_000
+
+[cost_cn]
+input = 2
+output = 8
+cache_read = 0.04
+cache_write = 2
