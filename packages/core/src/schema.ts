@@ -27,6 +27,8 @@ const ReasoningEffortValue = z.preprocess(
     z.null(),
     z.enum([
       "none",
+      // 部分服务商（首例腾讯 TokenHub Hy 系列）官方用 no_think 表示关闭思考，与 none 同义。
+      "no_think",
       "minimal",
       "low",
       "medium",
@@ -71,9 +73,9 @@ export const ReasoningOption = z
         values: z
           .array(ReasoningEffortValue)
           .min(1, "Reasoning effort values cannot be empty")
-          .describe("Supported reasoning effort values; JSON null disables reasoning when supported."),
+          .describe("Supported reasoning effort values; none, no_think (provider-specific spelling) or JSON null disables reasoning when supported."),
         default: ReasoningEffortValue.describe(
-          "Default reasoning effort when the provider documents one.",
+          "Default reasoning effort when the provider documents one; none, no_think or JSON null disables reasoning.",
         ).optional(),
         ...ReasoningOptionMetadata,
       })

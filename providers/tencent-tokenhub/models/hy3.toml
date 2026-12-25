@@ -1,3 +1,4 @@
+# 2026-12-25 按官方深度思考文档 131208「推理深度配置 → 支持模型」表更新 reasoning_effort 取值：「Hy3 | hy3 | 默认 high，支持 low、high、no_think」。
 base_model = "tencent/hy3"
 endpoints = ["openai", "responses", "anthropic"]
 doc = "https://cloud.tencent.com/document/product/1823/132252"
@@ -11,7 +12,7 @@ endpoints = ["openai"]
 type = "effort"
 field = "reasoning_effort"
 endpoints = ["openai"]
-values = ["low", "high"]
+values = ["low", "high", "no_think"]
 default = "high"
 
 [[reasoning_options]]

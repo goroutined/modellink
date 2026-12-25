@@ -605,6 +605,7 @@
                     "type": "string",
                     "enum": [
                       "none",
+                      "no_think",
                       "minimal",
                       "low",
                       "medium",
@@ -616,7 +617,7 @@
                 ]
               },
               "minItems": 1,
-              "description": "Supported reasoning effort values; JSON null disables reasoning when supported."
+              "description": "Supported reasoning effort values; none, no_think (provider-specific spelling) or JSON null disables reasoning when supported."
             },
             "default": {
               "anyOf": [
@@ -627,6 +628,7 @@
                   "type": "string",
                   "enum": [
                     "none",
+                    "no_think",
                     "minimal",
                     "low",
                     "medium",
@@ -636,7 +638,7 @@
                   ]
                 }
               ],
-              "description": "Default reasoning effort when the provider documents one."
+              "description": "Default reasoning effort when the provider documents one; none, no_think or JSON null disables reasoning."
             },
             "field": {
               "type": "string",

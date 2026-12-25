@@ -336,9 +336,9 @@ type ReasoningOption =
     }
   | {
       type: "effort"
-      values: Array<null | "none" | "minimal" | "low" | "medium" |
+      values: Array<null | "none" | "no_think" | "minimal" | "low" | "medium" |
                     "high" | "xhigh" | "max">
-      default?: null | "none" | "minimal" | "low" | "medium" |
+      default?: null | "none" | "no_think" | "minimal" | "low" | "medium" |
                 "high" | "xhigh" | "max"
       field?: string
       endpoints?: string[]
@@ -356,6 +356,7 @@ type ReasoningOption =
 - `endpoints` 引用 Provider endpoint ID；缺失表示没有记录协议限制。
 - `default` 只在官网精确说明默认值时出现。
 - `values` 只记录真正有效的档位，不记录服务商的兼容别名。
+- `none` 与 `no_think` 同义，都表示关闭思考；`no_think` 是部分服务商（首例为腾讯云 TokenHub 的 Hy 系列）的官方取值写法，按服务商原文记录。JSON `null` 同样表示关闭思考。
 - `budget_tokens.min = -1` 是部分接口使用的特殊官方哨兵值，不代表负 Token。
 
 `interleaved` 为对象时，`field` 当前可能为 `reasoning_content` 或 `reasoning_details`。字段缺失时，不应猜测思考内容的响应路径。
